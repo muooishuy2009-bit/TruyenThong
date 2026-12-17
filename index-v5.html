@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLB Truyền Thông THPT Ninh Hải | Kết nối câu chuyện học đường</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ocean-deep: #0369a1;
+      --ocean-main: #0284c7;
+      --ocean-bright: #0ea5e9;
+      --ocean-sky: #38bdf8;
+      --ocean-mist: #e0f2fe;
+      --accent-sun: #facc15;
+      --accent-red: #e11d48;
+      --bg-dark: #031525;
+      --bg-card: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --shadow-bloom: 0 24px 60px -12px rgba(14, 165, 233, 0.38);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 45%, #f8fafc 100%);
+      overflow-x: hidden;
+      line-height: 1.65;
+      perspective: 1600px;
+    }
+
+    /* ===== HIỆU ỨNG NỀN BLOOM 3D BAY BỔNG ===== */
+    .bloom-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .bloom-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.55;
+      animation: floatOrb3D 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 { width: 520px; height: 520px; background: radial-gradient(circle, #38bdf8 0%, rgba(2, 132, 199, 0) 70%); top: -120px; left: -100px; animation-duration: 20s; }
+    .orb-2 { width: 440px; height: 440px; background: radial-gradient(circle, #0284c7 0%, rgba(3, 105, 161, 0) 70%); top: 35%; right: -120px; animation-duration: 24s; animation-delay: -5s; }
+    .orb-3 { width: 380px; height: 380px; background: radial-gradient(circle, #facc15 0%, rgba(250, 204, 21, 0) 70%); opacity: 0.25; bottom: 10%; left: 10%; animation-duration: 22s; animation-delay: -8s; }
+    .orb-4 { width: 520px; height: 520px; background: radial-gradient(circle, #7dd3fc 0%, rgba(125, 211, 252, 0) 70%); bottom: -150px; right: 15%; animation-duration: 26s; }
+
+    @keyframes floatOrb3D {
+      0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+      50% { transform: translate3d(45px, -35px, 60px) scale(1.12) rotate(8deg); }
+      100% { transform: translate3d(-30px, 40px, -40px) scale(0.95) rotate(-6deg); }
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px; height: 6px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 12px 3px rgba(56, 189, 248, 0.9);
+      animation: twinkle3D 4s ease-in-out infinite;
+    }
+
+    @keyframes twinkle3D {
+      0%, 100% { opacity: 0.2; transform: translate3d(0, 0, 0) scale(0.8); }
+      50% { opacity: 1; transform: translate3d(8px, -22px, 30px) scale(1.35); }
+    }
+
+    /* ===== NAVBAR GLASSMORPHISM 3D ===== */
+    header {
+      position: fixed;
+      top: 14px; left: 0; right: 0;
+      z-index: 100;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 10px 20px;
+      box-shadow: 0 12px 34px rgba(2, 132, 199, 0.16);
+      transition: transform 0.3s ease;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ocean-deep);
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--ocean-bright);
+      box-shadow: 0 0 14px rgba(14, 165, 233, 0.4);
+      animation: spinSlow3D 14s linear infinite;
+    }
+
+    @keyframes spinSlow3D {
+      0% { transform: rotateY(0deg); }
+      50% { transform: rotateY(180deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    .nav-links { display: flex; gap: 10px; list-style: none; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.25s ease;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .nav-links a:hover { color: var(--ocean-deep); background: rgba(56, 189, 248, 0.22); transform: translateY(-2px); }
+
+    .menu-btn {
+      display: none;
+      background: var(--ocean-main);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ===== INTRO 3D ĐIỆN ẢNH ===== */
+    .intro-cinematic {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 84px;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, rgba(14,165,233,0.25), transparent 55%),
+                  linear-gradient(180deg, #021424 0%, #052e4e 58%, #0284c7 100%);
+      color: #fff;
+      transform-style: preserve-3d;
+      perspective: 1600px;
+    }
+
+    .hero-bg-video-wrap {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 58%;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.92) 15%, rgba(0,0,0,0.35) 65%, transparent 100%);
+      mask-image: linear-gradient(to top, rgba(0,0,0,0.92) 15%, rgba(0,0,0,0.35) 65%, transparent 100%);
+    }
+
+    .hero-bg-video-wrap video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: blur(4px) saturate(1.25) brightness(0.8);
+      transform: scale(1.06);
+    }
+
+    .edge-ribbon {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      overflow: hidden;
+      padding: 11px 0;
+      background: rgba(2, 20, 36, 0.65);
+      backdrop-filter: blur(8px);
+      border-top: 2px dashed rgba(56, 189, 248, 0.5);
+      border-bottom: 2px dashed rgba(56, 189, 248, 0.5);
+    }
+
+    .edge-ribbon-track {
+      display: flex;
+      gap: 14px;
+      width: max-content;
+      animation: scrollLeftToRight 44s linear infinite;
+    }
+
+    .edge-ribbon:hover .edge-ribbon-track { animation-play-state: paused; }
+
+    @keyframes scrollLeftToRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+
+    .ribbon-chip {
+      width: 164px; height: 98px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(125, 211, 252, 0.55);
+      background: #0c4a6e;
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .ribbon-chip:hover { transform: scale(1.1) translateZ(20px) rotateY(6deg); border-color: var(--accent-sun); z-index: 10; }
+    .ribbon-chip img, .ribbon-chip video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .ribbon-chip .mini-tag {
+      position: absolute; top: 6px; left: 6px;
+      font-size: 0.64rem; font-weight: 700; padding: 2px 7px; border-radius: 99px;
+      background: rgba(2, 132, 199, 0.88); color: #fff; font-family: 'Space Grotesk', sans-serif;
+    }
+    .ribbon-chip .mini-tag.vid { background: rgba(225, 29, 72, 0.9); }
+
+    .intro-body {
+      position: relative;
+      z-index: 5;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 24px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out;
+    }
+
+    .chapter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chapter-tab {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(125,211,252,0.35);
+      color: #e0f2fe;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .chapter-tab.active, .chapter-tab:hover {
+      background: linear-gradient(135deg, #38bdf8, #facc15);
+      color: #031525;
+      border-color: transparent;
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 6px 18px rgba(56,189,248,0.45);
+    }
+
+    .intro-title {
+      font-size: clamp(2.2rem, 4.8vw, 3.7rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #ffffff 0%, #bae6fd 55%, #facc15 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transform: translateZ(35px);
+    }
+
+    .intro-chapter-box {
+      background: rgba(4, 29, 49, 0.68);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      border-radius: 22px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      min-height: 112px;
+      transform: translateZ(25px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .intro-chapter-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fef08a;
+      margin-bottom: 6px;
+    }
+
+    .intro-chapter-text {
+      font-size: 0.98rem;
+      color: rgba(240, 249, 255, 0.95);
+    }
+
+    /* Dải ảnh ví dụ nhỏ ngay dưới khung chương Intro (ít nhất 2+ ảnh mỗi chương) */
+    .chapter-mini-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+      transform: translateZ(20px);
+    }
+
+    .chapter-mini-thumb {
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border: 1.5px solid rgba(125, 211, 252, 0.55);
+      background: #062c4b;
+      position: relative;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+
+    .chapter-mini-thumb:hover {
+      transform: translateY(-5px) scale(1.06) rotateY(6deg);
+      border-color: var(--accent-sun);
+      z-index: 5;
+    }
+
+    .chapter-mini-thumb img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+
+    .chapter-mini-thumb span {
+      position: absolute; bottom: 5px; left: 6px;
+      font-size: 0.65rem; font-weight: 700;
+      background: rgba(2, 20, 36, 0.78); color: #fef08a;
+      padding: 2px 7px; border-radius: 99px;
+    }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; transform: translateZ(20px); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: 0.92rem;
+      text-decoration: none; cursor: pointer; transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
+      color: #031525; box-shadow: 0 12px 28px rgba(56, 189, 248, 0.45);
+    }
+    .btn-primary:hover { transform: translateY(-3px) scale(1.04); }
+
+    /* ===== 5 TẤM ẢNH INTRO 3D ĐỔI DÁNG MỖI 4S ===== */
+    .intro-right-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .intro-five-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      width: 100%;
+      align-items: center;
+      transform-style: preserve-3d;
+    }
+
+    .intro-pose-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4.3;
+      border: 2.5px solid rgba(255,255,255,0.65);
+      background: #041d31;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      filter: brightness(0.75) saturate(0.9);
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.4s ease, border-color 0.4s ease, filter 0.4s ease;
+      will-change: transform;
+    }
+
+    .intro-pose-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .intro-pose-card .pose-badge {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.68rem; font-weight: 700;
+      color: #fff; background: rgba(2, 132, 199, 0.88); padding: 2px 8px; border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .intro-pose-card.active {
+      transform: translateY(-16px) translateZ(65px) rotateY(-8deg) scale(1.16) !important;
+      border-color: var(--accent-sun);
+      box-shadow: 0 26px 58px rgba(14, 165, 233, 0.65), 0 0 28px rgba(250, 204, 21, 0.55);
+      z-index: 12;
+      filter: brightness(1.08) saturate(1.15);
+    }
+
+    .intro-pose-card:hover { filter: brightness(1.06); border-color: #38bdf8; z-index: 10; }
+
+    .pose-timer-bar {
+      width: 100%; max-width: 340px; height: 5px;
+      background: rgba(255,255,255,0.2); border-radius: 99px; overflow: hidden;
+    }
+    .pose-timer-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #facc15); border-radius: 99px; }
+    .pose-timer-fill.running { animation: fill4s 4s linear forwards; }
+
+    @keyframes fill4s { from { width: 0%; } to { width: 100%; } }
+
+    /* ===== BĂNG CÁT-SÉT 3D ===== */
+    .cassette-section {
+      background: linear-gradient(180deg, #052642 0%, #02182b 100%);
+      color: #fff;
+      padding: 72px 0;
+      overflow: hidden;
+      perspective: 1400px;
+    }
+
+    .cassette-header { text-align: center; max-width: 780px; margin: 0 auto 32px; padding: 0 20px; }
+
+    .cassette-deck {
+      padding: 24px 0;
+      background: rgba(255, 255, 255, 0.04);
+      border-top: 3px dashed rgba(56, 189, 248, 0.45);
+      border-bottom: 3px dashed rgba(56, 189, 248, 0.45);
+      transform-style: preserve-3d;
+    }
+
+    .sprocket-strip {
+      height: 16px; width: 100%;
+      background-image: repeating-linear-gradient(90deg, transparent 0px, transparent 18px, rgba(255,255,255,0.22) 18px, rgba(255,255,255,0.22) 38px, transparent 38px, transparent 56px);
+      margin-bottom: 16px;
+    }
+    .sprocket-strip.bottom { margin-bottom: 0; margin-top: 16px; }
+
+    .reel-marquee { overflow: hidden; width: 100%; margin-bottom: 18px; }
+    .reel-marquee:last-child { margin-bottom: 0; }
+
+    .reel-track { display: flex; gap: 18px; width: max-content; animation: scrollLeftToRight 62s linear infinite; }
+    .reel-track.reverse { animation: marqueeFlowReverse 68s linear infinite; }
+    .reel-marquee:hover .reel-track { animation-play-state: paused; }
+
+    @keyframes marqueeFlowReverse { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+
+    .reel-item {
+      width: 236px; height: 148px; border-radius: 14px; overflow: hidden; position: relative;
+      border: 2px solid rgba(56, 189, 248, 0.45); background: #0c4a6e; flex-shrink: 0;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.38); transition: transform 0.35s ease, border-color 0.35s ease;
+      transform-style: preserve-3d;
+    }
+    .reel-item:hover { transform: scale(1.09) translateZ(24px) rotateY(-5deg); border-color: var(--accent-sun); z-index: 10; }
+    .reel-item img, .reel-item video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .reel-tag {
+      position: absolute; top: 8px; left: 8px; font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 99px;
+      background: rgba(2, 132, 199, 0.85); color: #fff;
+    }
+    .reel-tag.vid { background: rgba(225, 29, 72, 0.88); }
+
+    /* ===== HỆ THỐNG CÂY 3D & ẢNH VÍ DỤ CHO MỖI MỤC ===== */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    section.content-sec { padding: 80px 0; perspective: 1400px; }
+
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(14, 165, 233, 0.14); color: var(--ocean-deep);
+      font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 6px 16px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.35); margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.5vw, 2.65rem); font-weight: 800; letter-spacing: -0.03em;
+      color: #0c4a6e; margin-bottom: 16px; line-height: 1.2;
+    }
+
+    .section-subtitle { color: var(--text-muted); font-size: 1.05rem; max-width: 720px; margin-bottom: 36px; }
+
+    .anim-tree { position: relative; max-width: 1040px; margin: 0 auto; padding: 24px 0; transform-style: preserve-3d; }
+    .anim-tree::before {
+      content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; transform: translateX(-50%);
+      background: linear-gradient(180deg, #38bdf8, #0284c7, #facc15, #0ea5e9);
+      border-radius: 99px; box-shadow: 0 0 18px rgba(14, 165, 233, 0.55);
+    }
+
+    .tree-branch { position: relative; width: 50%; padding: 18px 40px; transform-style: preserve-3d; }
+    .tree-branch.left { left: 0; text-align: right; }
+    .tree-branch.right { left: 50%; text-align: left; }
+
+    .tree-node {
+      position: absolute; top: 34px; width: 22px; height: 22px; border-radius: 50%;
+      background: #fff; border: 4px solid var(--ocean-bright);
+      box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.25), 0 0 20px rgba(14, 165, 233, 0.7);
+      z-index: 3; animation: pulseNode3D 2.8s ease-in-out infinite;
+    }
+    .tree-branch.left .tree-node { right: -11px; }
+    .tree-branch.right .tree-node { left: -11px; }
+
+    @keyframes pulseNode3D {
+      0%, 100% { transform: scale(1) translateZ(0); }
+      50% { transform: scale(1.24) translateZ(16px); }
+    }
+
+    .tree-card {
+      background: var(--bg-card); backdrop-filter: blur(14px); border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg); padding: 24px;
+      box-shadow: 0 16px 38px rgba(2, 132, 199, 0.14);
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .tree-card:hover {
+      transform: translateY(-8px) translateZ(24px) rotateX(3deg);
+      box-shadow: var(--shadow-bloom);
+    }
+    .tree-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; text-align: left; }
+    .tree-card li { position: relative; padding-left: 20px; }
+    .tree-card li::before { content: "✦"; position: absolute; left: 0; color: var(--ocean-bright); font-weight: 800; }
+
+    /* Lưới ảnh ví dụ bên trong mỗi mục (>= 2 ảnh/mục) */
+    .card-example-photos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+      transform-style: preserve-3d;
+    }
+
+    .example-photo-box {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border: 1.5px solid rgba(14, 165, 233, 0.3);
+      background: #e0f2fe;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.14);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .example-photo-box:hover {
+      transform: translateY(-5px) translateZ(18px) rotateY(4deg) scale(1.03);
+      box-shadow: 0 14px 28px rgba(2, 132, 199, 0.28);
+    }
+
+    .example-photo-box img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+
+    .example-photo-label {
+      position: absolute; bottom: 6px; left: 6px;
+      font-size: 0.7rem; font-weight: 700;
+      background: rgba(3, 21, 37, 0.78); color: #fff;
+      padding: 2px 8px; border-radius: 99px;
+    }
+
+    .glass-card {
+      background: var(--bg-card); backdrop-filter: blur(14px); border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg); padding: 28px; box-shadow: 0 12px 35px rgba(2, 132, 199, 0.12);
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .glass-card:hover { transform: translateY(-6px) translateZ(18px); box-shadow: var(--shadow-bloom); }
+
+    .table-wrap { overflow-x: auto; border-radius: var(--radius-lg); background: rgba(255, 255, 255, 0.9); border: 1px solid var(--glass-border); box-shadow: 0 14px 36px rgba(2, 132, 199, 0.12); }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid rgba(14, 165, 233, 0.14); vertical-align: middle; }
+    th { background: linear-gradient(90deg, #0284c7, #0ea5e9); color: #fff; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; }
+    tr:hover td { background: rgba(224, 242, 254, 0.52); }
+
+    .table-mini-pair {
+      display: flex;
+      gap: 8px;
+    }
+
+    .table-mini-pair .example-photo-box {
+      width: 96px;
+      height: 60px;
+      aspect-ratio: auto;
+      margin-top: 0;
+      border-radius: 10px;
+    }
+
+    .psych-banner {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 55%, #0ea5e9 100%);
+      color: white; border-radius: var(--radius-lg); padding: 42px 32px; box-shadow: 0 24px 60px rgba(2, 132, 199, 0.35);
+      transform-style: preserve-3d;
+    }
+    .psych-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 26px; transform-style: preserve-3d; }
+    .psych-card {
+      background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 20px; padding: 20px;
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .psych-card:hover { transform: translateY(-7px) translateZ(20px) rotateX(3deg); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.25); }
+    .psych-card h4 { color: #fef08a; margin-bottom: 8px; }
+
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; transform-style: preserve-3d; }
+    .media-item {
+      position: relative; border-radius: 18px; overflow: hidden;
+      background: rgba(255,255,255,0.85); border: 1px solid var(--glass-border);
+      aspect-ratio: 4 / 3; cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .media-item:hover { transform: translateY(-8px) translateZ(22px) rotateY(5deg) scale(1.03); box-shadow: var(--shadow-bloom); }
+    .media-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media-caption {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 8px 12px;
+      background: linear-gradient(transparent, rgba(3, 105, 161, 0.88)); color: #fff; font-size: 0.82rem; font-weight: 600;
+    }
+
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; transform-style: preserve-3d; }
+    .video-card {
+      background: rgba(255,255,255,0.88); border: 1px solid var(--glass-border);
+      border-radius: 20px; overflow: hidden; box-shadow: 0 10px 25px rgba(2,132,199,0.12);
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .video-card:hover { transform: translateY(-7px) translateZ(18px); box-shadow: var(--shadow-bloom); }
+    .video-card video { width: 100%; aspect-ratio: 16 / 9; background: #0c4a6e; display: block; object-fit: cover; }
+    .video-info { padding: 12px 16px; font-weight: 700; color: var(--ocean-deep); display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }
+
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(4, 30, 50, 0.92);
+      backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 85vh; border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.6); }
+    .lightbox-close {
+      position: absolute; top: 24px; right: 28px;
+      background: rgba(255,255,255,0.2); color: #fff; border: none; width: 44px; height: 44px; border-radius: 50%; font-size: 1.5rem; cursor: pointer;
+    }
+
+    .reveal { opacity: 0; transform: translate3d(0, 38px, -25px) rotateX(6deg); transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.visible { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg); }
+
+    footer {
+      text-align: center; padding: 42px 20px 54px; color: var(--ocean-deep); font-weight: 600;
+      border-top: 1px solid rgba(14,165,233,0.2); background: rgba(255,255,255,0.65);
+    }
+
+    @media (max-width: 960px) {
+      .intro-body { grid-template-columns: 1fr; text-align: center; }
+      .chapter-tabs, .hero-actions, .chapter-mini-gallery { justify-content: center; }
+      .intro-five-row { grid-template-columns: repeat(5, minmax(60px, 1fr)); gap: 6px; }
+      .anim-tree::before { left: 20px; }
+      .tree-branch { width: 100%; left: 0 !important; text-align: left !important; padding-left: 52px; padding-right: 10px; }
+      .tree-node { left: 9px !important; right: auto !important; }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none; position: absolute; top: 66px; left: 16px; right: 16px;
+        flex-direction: column; background: rgba(255,255,255,0.96); border-radius: 20px; padding: 18px; box-shadow: 0 20px 40px rgba(2,132,199,0.2);
+      }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nền Bloom 3D bay bổng -->
+  <div class="bloom-canvas" id="bloomCanvas">
+    <div class="bloom-orb orb-1"></div>
+    <div class="bloom-orb orb-2"></div>
+    <div class="bloom-orb orb-3"></div>
+    <div class="bloom-orb orb-4"></div>
+  </div>
+
+  <!-- Thanh điều hướng -->
+  <header>
+    <nav class="navbar">
+      <a href="#trang-chu" class="brand">
+        <img id="headerLogo" src="tepintro/logo.png" alt="Logo THPT Ninh Hải">
+        <span>CLB Truyền Thông THPT Ninh Hải</span>
+      </a>
+      <button class="menu-btn" id="menuBtn">☰ Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#bang-cat-set">Thước phim</a></li>
+        <li><a href="#cay-noi-dung">Cây hành trình</a></li>
+        <li><a href="#dinh-huong-web">Cấu trúc Web</a></li>
+        <li><a href="#tam-li">Tâm lí học đường</a></li>
+        <li><a href="#thu-vien-anh">Ảnh (20+)</a></li>
+        <li><a href="#thu-vien-video">Video (20)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- INTRO MỞ ĐẦU 3D -->
+  <section id="trang-chu" class="intro-cinematic">
+    <div class="edge-ribbon" aria-label="Băng hình ảnh và video đầu mở đầu">
+      <div class="edge-ribbon-track" id="topRibbonTrack"></div>
+    </div>
+
+    <div class="hero-bg-video-wrap">
+      <video autoplay muted loop playsinline>
+        <source src="tepvideo/vid1.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="intro-body" id="introBody3D">
+      <div>
+        <div class="chapter-tabs" id="chapterTabs">
+          <button class="chapter-tab active" data-idx="0">01. Xuất thân</button>
+          <button class="chapter-tab" data-idx="1">02. Học vấn &amp; Rèn luyện</button>
+          <button class="chapter-tab" data-idx="2">03. Hành trang CLB</button>
+          <button class="chapter-tab" data-idx="3">04. Dự định tương lai</button>
+          <button class="chapter-tab" data-idx="4">05. Kết nối</button>
+        </div>
+
+        <h1 class="intro-title">CÂU LẠC BỘ TRUYỀN THÔNG</h1>
+
+        <div class="intro-chapter-box" id="introChapterBox">
+          <div class="intro-chapter-label" id="chapterLabel">01 • Xuất thân — Ninh Hải, Khánh Hòa</div>
+          <p class="intro-chapter-text" id="chapterText">
+            Khởi nguồn từ mái trường THPT Ninh Hải đầy nắng gió biển xanh, nơi những câu chuyện học đường bình dị và giàu cảm xúc được kể lại bằng góc nhìn trẻ trung.
+          </p>
+        </div>
+
+        <!-- Ảnh ví dụ minh họa ngay cho từng chương Intro (3 ảnh mỗi chương) -->
+        <div class="chapter-mini-gallery" id="chapterMiniGallery"></div>
+
+        <div class="hero-actions">
+          <a href="#cay-noi-dung" class="btn btn-primary">Khám phá cây 3D ✦</a>
+        </div>
+      </div>
+
+      <!-- 5 tấm ảnh INTRO 3D đổi dáng mỗi 4 giây -->
+      <div class="intro-right-stage" id="introRightStage">
+        <div class="intro-five-row" id="introFiveRow"></div>
+        <div class="pose-timer-bar">
+          <div class="pose-timer-fill running" id="poseTimerFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="edge-ribbon" aria-label="Băng hình ảnh và video dưới mở đầu">
+      <div class="edge-ribbon-track" id="bottomRibbonTrack"></div>
+    </div>
+  </section>
+
+  <!-- BĂNG CÁT-SÉT 3D -->
+  <section id="bang-cat-set" class="cassette-section">
+    <div class="cassette-header reveal">
+      <div class="section-tag" style="background: rgba(56,189,248,0.2); color: #e0f2fe; border-color: rgba(125,211,252,0.4);">
+        🎞 Băng cát-sét ký ức 3D
+      </div>
+      <h2 style="font-size: clamp(1.85rem, 3.4vw, 2.55rem); font-weight: 800; margin-bottom: 10px;">
+        Thước phim 3D hòa lẫn ảnh &amp; video tuổi trẻ
+      </h2>
+      <p style="color: #bae6fd;">
+        Chạy trực tiếp trên trình duyệt HTML với hiệu ứng nghiêng 3D khi rê chuột. Tự động dùng ảnh từ <code>tepanh/anh1..20.png</code> hoặc hình ảnh minh họa tích hợp sẵn nếu chưa có file.
+      </p>
+    </div>
+
+    <div class="cassette-deck">
+      <div class="sprocket-strip"></div>
+      <div class="reel-marquee"><div class="reel-track" id="reelRow1"></div></div>
+      <div class="reel-marquee"><div class="reel-track reverse" id="reelRow2"></div></div>
+      <div class="sprocket-strip bottom"></div>
+    </div>
+  </section>
+
+  <!-- HỆ THỐNG CÂY 3D (MỖI MỤC ĐỀU CÓ ÍT NHẤT 2 ẢNH VÍ DỤ) -->
+  <section id="cay-noi-dung" class="content-sec">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 40px;" class="reveal">
+        <div class="section-tag">🌿 Hệ thống cây hành trình 3D</div>
+        <h2 class="section-title">Hồ sơ giới thiệu CLB Truyền thông</h2>
+        <p class="section-subtitle" style="margin: 0 auto;">
+          Mỗi nhánh đều tích hợp ảnh ví dụ trực quan và hiệu ứng chiều sâu 3D khi di chuột hoặc cuộn trang.
+        </p>
+      </div>
+
+      <div class="anim-tree">
+        <div class="tree-branch left reveal">
+          <div class="tree-node"></div>
+          <div class="tree-card tilt-3d">
+            <div class="section-tag">01 • Giới thiệu chung</div>
+            <p>
+              Câu lạc bộ Truyền thông là môi trường dành cho học sinh yêu thích sáng tạo nội dung, nhiếp ảnh, quay dựng video, thiết kế đồ họa, viết bài và công nghệ số. Không chỉ phụ trách hình ảnh hay đăng bài, CLB mong muốn trở thành cầu nối thông tin giữa nhà trường và học sinh; xây dựng không gian truyền thông văn minh, sáng tạo, gần gũi và có trách nhiệm.
+            </p>
+            <div class="card-example-photos" data-photos="1,2"></div>
+          </div>
+        </div>
+
+        <div class="tree-branch right reveal">
+          <div class="tree-node"></div>
+          <div class="tree-card tilt-3d">
+            <div class="section-tag">02 • Tầm nhìn &amp; Sứ mệnh</div>
+            <p style="margin-bottom: 8px;"><strong>Tầm nhìn:</strong> Xây dựng đội ngũ học sinh năng động, có chuyên môn và bản sắc; phát triển hệ thống truyền thông số của nhà trường.</p>
+            <ul>
+              <li>Ghi nhận và lan tỏa các hoạt động, thành tích, câu chuyện tích cực.</li>
+              <li>Rèn luyện kỹ năng viết, chụp ảnh, quay phim, thiết kế, biên tập và làm việc nhóm.</li>
+              <li>Cung cấp thông tin rõ ràng, chính xác, phù hợp môi trường giáo dục.</li>
+              <li>Xây dựng hình ảnh nhà trường hiện đại, thân thiện, giàu bản sắc.</li>
+            </ul>
+            <div class="card-example-photos" data-photos="3,4"></div>
+          </div>
+        </div>
+
+        <div class="tree-branch left reveal">
+          <div class="tree-node"></div>
+          <div class="tree-card tilt-3d">
+            <div class="section-tag">03 • Các mảng hoạt động chính</div>
+            <ul>
+              <li><strong>Nội dung &amp; biên tập:</strong> Viết tin, bài giới thiệu, phỏng vấn, bản tin sự kiện.</li>
+              <li><strong>Nhiếp ảnh:</strong> Chụp ảnh hoạt động, chân dung, sự kiện, phong trào trường.</li>
+              <li><strong>Video &amp; hậu kỳ:</strong> Quay dựng recap, phóng sự ngắn, clip giới thiệu.</li>
+              <li><strong>Thiết kế đồ họa:</strong> Thiết kế poster, banner, infographic, ảnh bìa.</li>
+              <li><strong>Kỹ thuật website:</strong> Quản trị giao diện, tối ưu mobile và kho tư liệu số.</li>
+            </ul>
+            <div class="card-example-photos" data-photos="5,6,7,8"></div>
+          </div>
+        </div>
+
+        <div class="tree-branch right reveal">
+          <div class="tree-node"></div>
+          <div class="tree-card tilt-3d">
+            <div class="section-tag">05 • Nguyên tắc nội dung &amp; hình ảnh</div>
+            <ul>
+              <li><strong>Chính xác:</strong> kiểm tra tên, thời gian, địa điểm trước khi đăng.</li>
+              <li><strong>Tôn trọng:</strong> sử dụng hình ảnh, phát ngôn đúng mục đích; xin phép khi cần.</li>
+              <li><strong>Tích cực:</strong> ưu tiên nội dung xây dựng, truyền cảm hứng học đường.</li>
+              <li><strong>Nhất quán:</strong> phong cách hình ảnh, màu sắc, kiểu chữ thống nhất.</li>
+              <li><strong>Có trách nhiệm:</strong> không đăng thông tin chưa xác minh hoặc vi phạm bản quyền.</li>
+            </ul>
+            <div class="card-example-photos" data-photos="9,10"></div>
+          </div>
+        </div>
+
+        <div class="tree-branch left reveal">
+          <div class="tree-node"></div>
+          <div class="tree-card tilt-3d">
+            <div class="section-tag">06 • Cách thức vận hành</div>
+            <p>
+              Quy trình triển khai chuẩn: <strong>tiếp nhận kế hoạch → phân công nhân sự → tác nghiệp → chọn lọc và biên tập → kiểm duyệt nội dung → đăng tải → lưu trữ tư liệu.</strong>
+            </p>
+            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.94rem;">
+              Thành viên phối hợp theo nhóm chuyên môn, hỗ trợ chéo linh hoạt và cùng xây dựng kho tài liệu nội bộ.
+            </p>
+            <div class="card-example-photos" data-photos="11,12"></div>
+          </div>
+        </div>
+
+        <div class="tree-branch right reveal">
+          <div class="tree-node"></div>
+          <div class="tree-card tilt-3d">
+            <div class="section-tag">07 • Định hướng giai đoạn đầu</div>
+            <ul>
+              <li>Thống nhất tên gọi, logo, màu sắc và phong cách truyền thông.</li>
+              <li>Xây dựng website cơ bản thân thiện trên điện thoại.</li>
+              <li>Tạo lịch nội dung theo tháng, ưu tiên hoạt động nhà trường.</li>
+              <li>Thực hiện sản phẩm mẫu: bài giới thiệu, album ảnh, video recap.</li>
+              <li>Đánh giá tương tác và phản hồi để cải thiện định kỳ.</li>
+            </ul>
+            <div class="card-example-photos" data-photos="13,14"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CẤU TRÚC WEBSITE ĐỀ XUẤT (MỖI CHUYÊN MỤC CÓ 2 ẢNH VÍ DỤ) -->
+  <section id="dinh-huong-web" class="content-sec">
+    <div class="container reveal">
+      <div class="section-tag">04 • Định hướng phát triển website</div>
+      <h2 class="section-title">Cấu trúc website đề xuất</h2>
+      <div class="table-wrap">
+        <table id="webStructureTable">
+          <thead>
+            <tr>
+              <th style="width: 24%;">Chuyên mục</th>
+              <th style="width: 48%;">Nội dung</th>
+              <th style="width: 28%;">Ảnh ví dụ (2 ảnh/mục)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-pair="1,2"><td><strong>Trang chủ</strong></td><td>Giới thiệu ngắn, tin nổi bật, sự kiện sắp diễn ra và các nội dung mới nhất.</td><td class="pair-cell"></td></tr>
+            <tr data-pair="3,4"><td><strong>Giới thiệu CLB</strong></td><td>Mục tiêu, thành viên, các ban chuyên môn, hành trình và dấu ấn của CLB.</td><td class="pair-cell"></td></tr>
+            <tr data-pair="5,6"><td><strong>Tin tức &amp; sự kiện</strong></td><td>Tin hoạt động trường, phong trào học sinh, cuộc thi, chương trình và thông báo.</td><td class="pair-cell"></td></tr>
+            <tr data-pair="7,8"><td><strong>Thư viện ảnh</strong></td><td>Album theo sự kiện, năm học hoặc chủ đề; ảnh có chú thích và thời gian.</td><td class="pair-cell"></td></tr>
+            <tr data-pair="9,10"><td><strong>Video</strong></td><td>Video recap, phóng sự, phỏng vấn, sản phẩm sáng tạo của CLB.</td><td class="pair-cell"></td></tr>
+            <tr data-pair="11,12"><td><strong>Góc học sinh</strong></td><td>Bài viết, câu chuyện, tác phẩm và góc nhìn tích cực từ học sinh.</td><td class="pair-cell"></td></tr>
+            <tr data-pair="13,14"><td><strong>Tâm lí học đường</strong></td><td>Chia sẻ cảm xúc, gỡ rối áp lực học tập và lan tỏa năng lượng tích cực.</td><td class="pair-cell"></td></tr>
+            <tr data-pair="15,16"><td><strong>Liên hệ &amp; cộng tác</strong></td><td>Thông tin liên hệ, biểu mẫu gửi tin/bài và đăng ký tham gia CLB.</td><td class="pair-cell"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MỤC TÂM LÍ HỌC ĐƯỜNG (MỖI THẺ CÓ 2 ẢNH VÍ DỤ) -->
+  <section id="tam-li" class="content-sec">
+    <div class="container reveal">
+      <div class="psych-banner">
+        <div class="section-tag" style="background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.35);">
+          💙 Chuyên mục mới • Tâm lí học đường
+        </div>
+        <h2 style="font-size: clamp(1.8rem, 3.2vw, 2.4rem); font-weight: 800; margin-bottom: 12px;">
+          Trạm Lắng Nghe — Ở đây có tụi mình nghe bạn kể
+        </h2>
+        <p style="max-width: 720px; opacity: 0.94;">
+          Góc nhỏ an toàn để sẻ chia áp lực thi cử, chuyện bạn bè, định hướng tương lai hay đơn giản là tìm lại sự bình yên sau một ngày dài.
+        </p>
+        <div class="psych-grid">
+          <div class="psych-card tilt-3d">
+            <h4>🌤 Hộp thư ẩn danh</h4>
+            <p style="font-size: 0.94rem;">Gửi gắm tâm sự bảo mật và nhận những lời hồi đáp nhẹ nhàng, tích cực.</p>
+            <div class="card-example-photos" data-photos="15,16"></div>
+          </div>
+          <div class="psych-card tilt-3d">
+            <h4>🎧 Podcast &amp; Chữa lành</h4>
+            <p style="font-size: 0.94rem;">Những tập chia sẻ ngắn về cân bằng cảm xúc và yêu thương bản thân hơn.</p>
+            <div class="card-example-photos" data-photos="17,18"></div>
+          </div>
+          <div class="psych-card tilt-3d">
+            <h4>🤝 Kết nối &amp; Đồng hành</h4>
+            <p style="font-size: 0.94rem;">Mẹo quản lý thời gian, kỹ năng giao tiếp và thông tin hỗ trợ tâm lí học đường.</p>
+            <div class="card-example-photos" data-photos="19,20"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THƯ VIỆN ẢNH ĐẦY ĐỦ + ẢNH BỔ SUNG -->
+  <section id="thu-vien-anh" class="content-sec">
+    <div class="container reveal">
+      <div class="section-tag">📸 Kho ảnh 3D (tepanh/ + Hình ảnh bổ sung)</div>
+      <h2 class="section-title">Khoảnh khắc học đường (Ảnh 1 – 24)</h2>
+      <div class="media-grid" id="photoGallery"></div>
+    </div>
+  </section>
+
+  <!-- THƯ VIỆN VIDEO ĐẦY ĐỦ -->
+  <section id="thu-vien-video" class="content-sec">
+    <div class="container reveal">
+      <div class="section-tag">🎬 Kho video (tepvideo/)</div>
+      <h2 class="section-title">Thước phim &amp; Recap (Video 1 – 20)</h2>
+      <div class="video-grid" id="videoGallery"></div>
+    </div>
+  </section>
+
+  <!-- 8. LỜI MỜI THAM GIA (CÓ 2 ẢNH VÍ DỤ) -->
+  <section id="tham-gia" class="content-sec">
+    <div class="container reveal">
+      <div class="glass-card tilt-3d" style="text-align: center; padding: 48px 28px; background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(224,242,254,0.88));">
+        <div class="section-tag">08 • Lời mời tham gia</div>
+        <h2 class="section-title">Sẵn sàng viết nên câu chuyện tuổi trẻ cùng tụi mình chưa?</h2>
+        <p style="max-width: 760px; margin: 0 auto 24px; color: var(--text-muted); font-size: 1.04rem;">
+          Nếu bạn yêu thích kể chuyện bằng hình ảnh, muốn thử sức với máy ảnh, video, thiết kế, viết lách hoặc công nghệ website, CLB Truyền thông luôn chào đón tinh thần học hỏi và sự chủ động của bạn. Bạn không cần phải giỏi ngay từ đầu. Điều quan trọng là thái độ trách nhiệm, sự sáng tạo và mong muốn cùng tập thể tạo nên những sản phẩm có ý nghĩa.
+        </p>
+        <div class="card-example-photos" style="max-width: 560px; margin: 0 auto 28px;" data-photos="21,22"></div>
+        <a href="#trang-chu" class="btn btn-primary" onclick="alert('Bạn thay link này bằng Google Form đăng ký thành viên CLB nhé!')">
+          Đăng ký cộng tác cùng CLB 🚀
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div style="font-size: 1.15rem; font-weight: 800; color: #0284c7; margin-bottom: 8px;">
+        CLB TRUYỀN THÔNG – LƯU GIỮ KHOẢNH KHẮC, KẾT NỐI CỘNG ĐỒNG, LAN TỎA GIÁ TRỊ.
+      </div>
+      <p style="font-size: 0.9rem; opacity: 0.8;">© 2026 Câu lạc bộ Truyền thông – Trường THPT Ninh Hải, Khánh Hòa</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox xem ảnh -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">×</button>
+    <img id="lightboxImg" src="" alt="Xem ảnh phóng to">
+  </div>
+
+  <script>
+    // Bộ ảnh minh họa SVG tích hợp sẵn (data URI) làm fallback khi chạy độc lập trên trình duyệt
+    const sampleTopics = [
+      { title: "Sân trường Ninh Hải", sub: "Nắng gió & kỷ niệm", c1: "#0284c7", c2: "#38bdf8" },
+      { title: "Nhiếp ảnh sự kiện", sub: "Bắt trọn khoảnh khắc", c1: "#0369a1", c2: "#facc15" },
+      { title: "Quay dựng Recap", sub: "Nhịp điệu thanh xuân", c1: "#0c4a6e", c2: "#0ea5e9" },
+      { title: "Thiết kế Poster", sub: "Màu sắc & typography", c1: "#0284c7", c2: "#7dd3fc" },
+      { title: "Biên tập nội dung", sub: "Chính xác & cảm xúc", c1: "#0369a1", c2: "#38bdf8" },
+      { title: "Website CLB", sub: "Tối ưu di động & 3D", c1: "#0c4a6e", c2: "#facc15" },
+      { title: "Văn nghệ học đường", sub: "Ánh đèn sân khấu", c1: "#0284c7", c2: "#e11d48" },
+      { title: "Hậu trường tác nghiệp", sub: "Đồng đội gắn kết", c1: "#0369a1", c2: "#38bdf8" },
+      { title: "Góc học sinh", sub: "Câu chuyện truyền cảm hứng", c1: "#0284c7", c2: "#facc15" },
+      { title: "Trạm lắng nghe", sub: "Chữa lành & sẻ chia", c1: "#0369a1", c2: "#7dd3fc" },
+      { title: "Kho lưu trữ số", sub: "Lưu giữ dấu ấn năm học", c1: "#0c4a6e", c2: "#38bdf8" },
+      { title: "Tuyển thành viên mới", sub: "Chào đón bạn trẻ", c1: "#0284c7", c2: "#facc15" }
+    ];
+
+    function makeSvgDataUri(idx, customTitle) {
+      const item = sampleTopics[(idx - 1) % sampleTopics.length];
+      const title = customTitle || item.title;
+      const sub = item.sub;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+        <defs>
+          <linearGradient id="g${idx}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${item.c1}"/>
+            <stop offset="100%" stop-color="${item.c2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="400" fill="url(#g${idx})"/>
+        <circle cx="490" cy="85" r="70" fill="rgba(255,255,255,0.16)"/>
+        <circle cx="110" cy="330" r="95" fill="rgba(250,204,21,0.18)"/>
+        <rect x="38" y="42" width="524" height="316" rx="24" fill="rgba(3,21,37,0.28)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+        <text x="64" y="105" fill="#fef08a" font-family="Arial,sans-serif" font-size="22" font-weight="bold">CLB TRUYỀN THÔNG • #${idx}</text>
+        <text x="64" y="185" fill="#ffffff" font-family="Arial,sans-serif" font-size="40" font-weight="bold">${title}</text>
+        <text x="64" y="235" fill="#e0f2fe" font-family="Arial,sans-serif" font-size="24">${sub}</text>
+        <text x="64" y="315" fill="rgba(255,255,255,0.82)" font-family="Arial,sans-serif" font-size="18">THPT Ninh Hải • 3D Visual</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function attachSmartImage(imgEl, localSrc, fallbackIdx, labelText) {
+      imgEl.src = localSrc;
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = makeSvgDataUri(fallbackIdx, labelText);
+      };
+    }
+
+    const headerLogo = document.getElementById("headerLogo");
+    attachSmartImage(headerLogo, "tepintro/logo.png", 1, "LOGO NH");
+
+    // 1. Hạt sparkle 3D trên nền Bloom
+    const bloomCanvas = document.getElementById('bloomCanvas');
+    for (let i = 0; i < 26; i++) {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.animationDelay = (Math.random() * 4) + 's';
+      s.style.animationDuration = (3 + Math.random() * 4) + 's';
+      bloomCanvas.appendChild(s);
+    }
+
+    // 2. Dữ liệu 5 chương Intro + 3 ảnh ví dụ mỗi chương
+    const chapters = [
+      {
+        label: '01 • Xuất thân — Ninh Hải, Khánh Hòa',
+        text: 'Khởi nguồn từ mái trường THPT Ninh Hải đầy nắng gió biển xanh, nơi những câu chuyện học đường bình dị và giàu cảm xúc được kể lại bằng góc nhìn trẻ trung.',
+        photos: [1, 2, 3]
+      },
+      {
+        label: '02 • Học vấn & Rèn luyện — Thực chiến sáng tạo',
+        text: 'Học sinh vừa học tập tốt trên lớp vừa rèn luyện thực tế qua 5 mảng: nội dung & biên tập, nhiếp ảnh, video & hậu kỳ, thiết kế đồ họa và kỹ thuật website.',
+        photos: [4, 5, 6]
+      },
+      {
+        label: '03 • Hành trang CLB — Băng phim & kho tư liệu',
+        text: 'Mỗi sự kiện, khoảnh khắc và thước phim đều được chọn lọc, kiểm duyệt cẩn thận và lưu trữ hệ thống trên nền tảng số của CLB.',
+        photos: [7, 8, 9]
+      },
+      {
+        label: '04 • Dự định tương lai — Thư viện số & Tâm lí học đường',
+        text: 'Phát triển website thành thư viện số của trường đồng thời mở rộng góc Tâm lí học đường để lắng nghe và lan tỏa năng lượng tích cực.',
+        photos: [10, 11, 12]
+      },
+      {
+        label: '05 • Kết nối — Chào đón bạn đồng hành',
+        text: 'Không cần phải giỏi ngay từ đầu — chỉ cần sự chủ động, trách nhiệm và niềm yêu thích kể chuyện bằng hình ảnh cùng tập thể CLB.',
+        photos: [13, 14, 15]
+      }
+    ];
+
+    const chapterTabs = document.querySelectorAll('.chapter-tab');
+    const chapterLabel = document.getElementById('chapterLabel');
+    const chapterText = document.getElementById('chapterText');
+    const chapterMiniGallery = document.getElementById('chapterMiniGallery');
+
+    function renderChapterPhotos(photoIds) {
+      chapterMiniGallery.innerHTML = '';
+      photoIds.forEach((pid, idx) => {
+        const box = document.createElement('div');
+        box.className = 'chapter-mini-thumb';
+        const img = document.createElement('img');
+        attachSmartImage(img, `tepanh/anh${pid}.png`, pid, `Ví dụ ${idx + 1}`);
+        const tag = document.createElement('span');
+        tag.textContent = `Ảnh mẫu #${pid}`;
+        box.appendChild(img);
+        box.appendChild(tag);
+        chapterMiniGallery.appendChild(box);
+      });
+    }
+
+    renderChapterPhotos(chapters[0].photos);
+
+    chapterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        chapterTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const idx = Number(tab.dataset.idx);
+        chapterLabel.textContent = chapters[idx].label;
+        chapterText.textContent = chapters[idx].text;
+        renderChapterPhotos(chapters[idx].photos);
+      });
+    });
+
+    // 3. 5 tấm ảnh INTRO 3D cạnh nhau + tự đổi dáng mỗi 4 giây
+    const introFiveRow = document.getElementById('introFiveRow');
+    const poseTimerFill = document.getElementById('poseTimerFill');
+    const introCount = 5;
+    let currentPose = 0;
+
+    for (let i = 1; i <= introCount; i++) {
+      const card = document.createElement('div');
+      card.className = 'intro-pose-card' + (i === 1 ? ' active' : '');
+      card.dataset.index = i - 1;
+      const img = document.createElement('img');
+      attachSmartImage(img, `tepintro/intro${i}.png`, i, `Intro ${i}`);
+      const badge = document.createElement('span');
+      badge.className = 'pose-badge';
+      badge.textContent = `Dáng 0${i}`;
+      card.appendChild(img);
+      card.appendChild(badge);
+      card.addEventListener('click', () => setActivePose(i - 1));
+      introFiveRow.appendChild(card);
+    }
+
+    const poseCards = Array.from(introFiveRow.querySelectorAll('.intro-pose-card'));
+
+    function restartPoseTimer() {
+      poseTimerFill.classList.remove('running');
+      void poseTimerFill.offsetWidth;
+      poseTimerFill.classList.add('running');
+    }
+
+    function setActivePose(idx) {
+      poseCards[currentPose].classList.remove('active');
+      currentPose = idx;
+      poseCards[currentPose].classList.add('active');
+      restartPoseTimer();
+    }
+
+    setInterval(() => {
+      setActivePose((currentPose + 1) % introCount);
+    }, 4000);
+
+    // 4. Hiệu ứng 3D theo chuột + Parallax kéo xuống + Tilt 3D cho từng thẻ
+    const introRightStage = document.getElementById('introRightStage');
+
+    window.addEventListener('mousemove', (e) => {
+      if (window.innerWidth < 960) return;
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+      introRightStage.style.transform = `rotateY(${nx * 11}deg) rotateX(${-ny * 8}deg) translateZ(20px)`;
+    });
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight * 1.2) {
+        poseCards.forEach((card, i) => {
+          if (card.classList.contains('active')) return;
+          const dir = i - 2;
+          const shiftX = dir * y * 0.04;
+          const shiftY = y * (0.045 + Math.abs(dir) * 0.025);
+          const rotateY = dir * 6 + y * 0.018;
+          card.style.transform = `translate3d(${shiftX}px, ${shiftY}px, ${Math.abs(dir) * -10}px) rotateY(${rotateY}deg)`;
+        });
+      }
+    }, { passive: true });
+
+    document.querySelectorAll('.tilt-3d').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        if (window.innerWidth < 768) return;
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(1000px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateZ(18px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // 5. Gắn ảnh ví dụ (>= 2 ảnh/mục) vào các nhánh cây, bảng cấu trúc web và các thẻ khác
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightbox.classList.add('active');
+    }
+
+    function createExampleBox(photoId, tagText) {
+      const box = document.createElement('div');
+      box.className = 'example-photo-box';
+      const img = document.createElement('img');
+      attachSmartImage(img, `tepanh/anh${photoId}.png`, photoId, tagText || `Ví dụ #${photoId}`);
+      const lbl = document.createElement('span');
+      lbl.className = 'example-photo-label';
+      lbl.textContent = tagText || `Mẫu #${photoId}`;
+      box.appendChild(img);
+      box.appendChild(lbl);
+      box.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        openLightbox(img.src);
+      });
+      return box;
+    }
+
+    document.querySelectorAll('.card-example-photos').forEach(container => {
+      const ids = (container.dataset.photos || '1,2').split(',').map(Number);
+      ids.forEach((pid, idx) => {
+        container.appendChild(createExampleBox(pid, `Ví dụ ${idx + 1} (#${pid})`));
+      });
+    });
+
+    document.querySelectorAll('#webStructureTable tbody tr').forEach(tr => {
+      const ids = (tr.dataset.pair || '1,2').split(',').map(Number);
+      const cell = tr.querySelector('.pair-cell');
+      const wrap = document.createElement('div');
+      wrap.className = 'table-mini-pair';
+      ids.forEach((pid, idx) => {
+        wrap.appendChild(createExampleBox(pid, `VD ${idx + 1}`));
+      });
+      cell.appendChild(wrap);
+    });
+
+    // 6. Danh sách trộn lẫn ảnh 1-24 & video 1-20
+    const mixedMedia = [];
+    for (let i = 1; i <= 20; i++) {
+      mixedMedia.push({ type: 'img', src: `tepanh/anh${i}.png`, fallbackIdx: i, label: `IMG ${i}` });
+      mixedMedia.push({ type: 'vid', src: `tepvideo/vid${i}.mp4`, fallbackIdx: i + 2, label: `VID ${i}` });
+    }
+
+    function buildRibbonChip(item) {
+      const div = document.createElement('div');
+      div.className = 'ribbon-chip';
+      if (item.type === 'img') {
+        const img = document.createElement('img');
+        img.loading = 'lazy';
+        attachSmartImage(img, item.src, item.fallbackIdx, item.label);
+        const tag = document.createElement('span');
+        tag.className = 'mini-tag';
+        tag.textContent = item.label;
+        div.appendChild(img);
+        div.appendChild(tag);
+      } else {
+        const posterImg = document.createElement('img');
+        posterImg.loading = 'lazy';
+        attachSmartImage(posterImg, `tepanh/anh${item.fallbackIdx}.png`, item.fallbackIdx, item.label);
+        const tag = document.createElement('span');
+        tag.className = 'mini-tag vid';
+        tag.textContent = item.label;
+        div.appendChild(posterImg);
+        div.appendChild(tag);
+      }
+      return div;
+    }
+
+    const topRibbonTrack = document.getElementById('topRibbonTrack');
+    const bottomRibbonTrack = document.getElementById('bottomRibbonTrack');
+    const topSlice = mixedMedia.slice(0, 16);
+    const bottomSlice = mixedMedia.slice(16, 32);
+    [...topSlice, ...topSlice].forEach(item => topRibbonTrack.appendChild(buildRibbonChip(item)));
+    [...bottomSlice, ...bottomSlice].forEach(item => bottomRibbonTrack.appendChild(buildRibbonChip(item)));
+
+    function buildReelItem(item) {
+      const div = document.createElement('div');
+      div.className = 'reel-item';
+      const img = document.createElement('img');
+      img.loading = 'lazy';
+      attachSmartImage(img, `tepanh/anh${item.fallbackIdx}.png`, item.fallbackIdx, item.label);
+      const tag = document.createElement('span');
+      tag.className = 'reel-tag' + (item.type === 'vid' ? ' vid' : '');
+      tag.textContent = item.label;
+      div.appendChild(img);
+      div.appendChild(tag);
+      div.addEventListener('click', () => openLightbox(img.src));
+      return div;
+    }
+
+    const row1 = document.getElementById('reelRow1');
+    const row2 = document.getElementById('reelRow2');
+    const half1 = mixedMedia.slice(0, 20);
+    const half2 = mixedMedia.slice(20, 40);
+    [...half1, ...half1].forEach(item => row1.appendChild(buildReelItem(item)));
+    [...half2, ...half2].forEach(item => row2.appendChild(buildReelItem(item)));
+
+    // 7. Kho ảnh (1 - 24 gồm ảnh gốc + ảnh bổ sung) & kho video (1 - 20)
+    const photoGallery = document.getElementById('photoGallery');
+    for (let i = 1; i <= 24; i++) {
+      const item = document.createElement('div');
+      item.className = 'media-item';
+      const img = document.createElement('img');
+      img.loading = 'lazy';
+      const isExtra = i > 20;
+      attachSmartImage(img, `tepanh/anh${i}.png`, i, isExtra ? `Ảnh thêm #${i}` : `Khoảnh khắc #${i}`);
+      const cap = document.createElement('div');
+      cap.className = 'media-caption';
+      cap.textContent = isExtra ? `Hình ảnh bổ sung #${i}` : `Khoảnh khắc #${i}`;
+      item.appendChild(img);
+      item.appendChild(cap);
+      item.addEventListener('click', () => openLightbox(img.src));
+      photoGallery.appendChild(item);
+    }
+
+    lightboxClose.addEventListener('click', () => lightbox.classList.remove('active'));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('active'); });
+
+    const videoGallery = document.getElementById('videoGallery');
+    for (let i = 1; i <= 20; i++) {
+      const card = document.createElement('div');
+      card.className = 'video-card tilt-3d';
+      card.innerHTML = `
+        <video controls preload="metadata" poster="${makeSvgDataUri(i, 'Recap Video #' + i)}">
+          <source src="tepvideo/vid${i}.mp4" type="video/mp4">
+        </video>
+        <div class="video-info">
+          <span>Video #${i}</span>
+          <span style="font-size:0.74rem; background:#e0f2fe; padding:3px 8px; border-radius:99px;">tepvideo/vid${i}.mp4</span>
+        </div>
+      `;
+      videoGallery.appendChild(card);
+    }
+
+    // 8. Menu mobile & hiện dần khi cuộn
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
