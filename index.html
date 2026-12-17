@@ -1,3 +1,1308 @@
+
+  
+Trò chuyện với Gemini
+Tạo 1 file html giới thiệu câu lạc bộ truyền thông THPT Ninh Hải gồm những mục ở trong word . Thêm 1 mục tâm lí học đường nữa và có gì thêm thì tôi sẽ thêm và hình ảnh theo leeejh <img src=“anh1.png”> từ ảnh 1 đến ảnh 20 còn vid thì từ vid1 đến vid 20 vid là mp4 ( và tông màu là màu xanh nước biển như logo như hình ) và tạo animation bloom bay bỗng genz vào nhé
+
+Mình đã tạo xong file HTML hoàn chỉnh để giới thiệu Câu lạc bộ Truyền thông THPT Ninh Hải theo đúng nội dung trong tài liệu Word bạn gửi, bổ sung thêm mục Tâm lí học đường, tích hợp sẵn 20 khung ảnh (anh1.png → anh20.png) và 20 khung video (vid1.mp4 → vid20.mp4).   
+Gioi_thieu_CLB_Truyen_thong_dinh_huong_website.docx
+
+Giao diện sử dụng tông xanh nước biển (#0284c7, #0ea5e9, #38bdf8) kết hợp điểm nhấn vàng/đỏ nhẹ theo tinh thần logo trường, cùng hiệu ứng bloom ánh sáng bay bổng, glassmorphism và chuyển động mượt mà kiểu Gen Z.   
+image_a43caa.png
+
+Bạn chỉ cần lưu đoạn code dưới đây thành file index.html, đặt chung thư mục với các file logo.png (bạn đổi tên logo cho tiện hoặc sửa lại src), anh1.png...anh20.png và vid1.mp4...vid20.mp4 là mở lên chạy ngay (rất tiện để đẩy lên GitHub Pages luôn).
+
+HTML
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLB Truyền Thông THPT Ninh Hải | Kết nối câu chuyện học đường</title>
+  <!-- Google Fonts: Be Vietnam Pro & Plus Jakarta Sans (chuẩn vibe hiện đại, Gen Z) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Tông xanh nước biển chủ đạo lấy cảm hứng từ logo THPT Ninh Hải */
+      --ocean-deep: #0369a1;
+      --ocean-main: #0284c7;
+      --ocean-bright: #0ea5e9;
+      --ocean-sky: #38bdf8;
+      --ocean-mist: #e0f2fe;
+      --accent-sun: #facc15;
+      --accent-red: #e11d48;
+      --bg-dark: #041e32;
+      --bg-card: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --shadow-bloom: 0 20px 50px -12px rgba(14, 165, 233, 0.28);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 45%, #f8fafc 100%);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* ===== HIỆU ỨNG NỀN BLOOM BAY BỔNG (GEN Z AESTHETIC) ===== */
+    .bloom-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bloom-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.55;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, #38bdf8 0%, rgba(2, 132, 199, 0) 70%);
+      top: -120px;
+      left: -100px;
+      animation-duration: 20s;
+    }
+
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, #0284c7 0%, rgba(3, 105, 161, 0) 70%);
+      top: 35%;
+      right: -120px;
+      animation-duration: 24s;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, #facc15 0%, rgba(250, 204, 21, 0) 70%);
+      opacity: 0.25;
+      bottom: 10%;
+      left: 10%;
+      animation-duration: 22s;
+      animation-delay: -8s;
+    }
+
+    .orb-4 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, #7dd3fc 0%, rgba(125, 211, 252, 0) 70%);
+      bottom: -150px;
+      right: 15%;
+      animation-duration: 26s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(45px, -35px) scale(1.12); }
+      100% { transform: translate(-30px, 40px) scale(0.95); }
+    }
+
+    /* Các hạt lấp lánh nhẹ */
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 12px 3px rgba(56, 189, 248, 0.9);
+      animation: twinkle 4s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: translateY(0) scale(0.8); }
+      50% { opacity: 1; transform: translateY(-20px) scale(1.3); }
+    }
+
+    /* ===== NAVBAR GLASSMORPHISM ===== */
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 10px 20px;
+      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.12);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ocean-deep);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--ocean-bright);
+      box-shadow: 0 0 15px rgba(14, 165, 233, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.25s ease;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover {
+      color: var(--ocean-deep);
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--ocean-main);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ===== LAYOUT CHUNG ===== */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 76px 0;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(14, 165, 233, 0.14);
+      color: var(--ocean-deep);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.5vw, 2.65rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #0c4a6e;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    /* ===== GLASS CARD + HOVER BLOOM ===== */
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 12px 35px rgba(2, 132, 199, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-bloom);
+      border-color: rgba(56, 189, 248, 0.8);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-logo-wrap {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, var(--ocean-bright), var(--accent-sun), var(--ocean-sky));
+      box-shadow: 0 0 40px rgba(14, 165, 233, 0.5);
+      animation: floatLogo 5s ease-in-out infinite;
+    }
+
+    .hero-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: white;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.12;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 50%, #0284c7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 20px rgba(14, 165, 233, 0.25));
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      font-weight: 600;
+      color: var(--ocean-deep);
+      margin-bottom: 24px;
+    }
+
+    .hero-tagline span {
+      display: inline-block;
+      margin: 0 8px;
+      color: var(--accent-red);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 18px 36px rgba(14, 165, 233, 0.5);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ocean-deep);
+      border: 1.5px solid rgba(2, 132, 199, 0.35);
+    }
+
+    .btn-outline:hover {
+      background: #fff;
+      border-color: var(--ocean-bright);
+      transform: translateY(-3px);
+    }
+
+    /* ===== GRID LAYOUTS ===== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
+    .icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      color: var(--ocean-deep);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.8);
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 26px;
+      color: var(--text-main);
+    }
+
+    .clean-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--ocean-bright);
+      font-weight: 800;
+    }
+
+    /* ===== BẢNG CẤU TRÚC WEBSITE ===== */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 32px rgba(2, 132, 199, 0.08);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+    }
+
+    th, td {
+      padding: 16px 22px;
+      text-align: left;
+      border-bottom: 1px solid rgba(14, 165, 233, 0.14);
+    }
+
+    th {
+      background: linear-gradient(90deg, #0284c7, #0ea5e9);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(224, 242, 254, 0.45);
+    }
+
+    /* ===== QUY TRÌNH VẬN HÀNH ===== */
+    .workflow-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .step-pill {
+      background: linear-gradient(135deg, #fff, #e0f2fe);
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--ocean-deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.1);
+    }
+
+    /* ===== MỤC TÂM LÍ HỌC ĐƯỜNG (MỚI THÊM) ===== */
+    .psych-banner {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 55%, #0ea5e9 100%);
+      color: white;
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      box-shadow: 0 24px 60px rgba(2, 132, 199, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .psych-banner::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.35), transparent 70%);
+      top: -60px;
+      right: -60px;
+      border-radius: 50%;
+    }
+
+    .psych-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 26px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .psych-card {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 20px;
+      padding: 20px;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .psych-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .psych-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: #fef08a;
+    }
+
+    /* ===== THƯ VIỆN ẢNH (1 -> 20) ===== */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .media-item {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--glass-border);
+      aspect-ratio: 4 / 3;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.1);
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .media-item:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 18px 40px rgba(14, 165, 233, 0.32);
+      border-color: var(--ocean-bright);
+    }
+
+    .media-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .media-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .media-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 10px 12px;
+      background: linear-gradient(transparent, rgba(3, 105, 161, 0.88));
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* ===== THƯ VIỆN VIDEO (1 -> 20) ===== */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .video-card {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.1);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-bloom);
+    }
+
+    .video-card video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0c4a6e;
+      display: block;
+      object-fit: cover;
+    }
+
+    .video-info {
+      padding: 12px 16px;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .video-badge {
+      font-size: 0.72rem;
+      background: #e0f2fe;
+      color: #0284c7;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* ===== LIGHTBOX XEM ẢNH ===== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 30, 50, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 85vh;
+      border-radius: 16px;
+      box-shadow: 0 0 45px rgba(56, 189, 248, 0.45);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ===== ANIMATION HIỆN DẦN KHI CUỘN ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 40px 20px 52px;
+      color: var(--ocean-deep);
+      font-weight: 600;
+      border-top: 1px solid rgba(14, 165, 233, 0.2);
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(10px);
+    }
+
+    .slogan-big {
+      font-size: 1.15rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #0369a1, #0ea5e9, #0284c7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 16px;
+        right: 16px;
+        flex-direction: column;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(16px);
+        border-radius: 20px;
+        padding: 18px;
+        box-shadow: 0 20px 40px rgba(2, 132, 199, 0.2);
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .menu-btn {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hiệu ứng ánh sáng bloom bay bổng -->
+  <div class="bloom-canvas" id="bloomCanvas">
+    <div class="bloom-orb orb-1"></div>
+    <div class="bloom-orb orb-2"></div>
+    <div class="bloom-orb orb-3"></div>
+    <div class="bloom-orb orb-4"></div>
+  </div>
+
+  <!-- Thanh điều hướng -->
+  <header>
+    <nav class="navbar">
+      <a href="#trang-chu" class="brand">
+        <!-- Thay 'logo.png' bằng tên file logo trường THPT Ninh Hải của bạn -->
+        <img src="logo.png" alt="Logo THPT Ninh Hải" onerror="this.src='https://via.placeholder.com/80/0284c7/ffffff?text=NH'">
+        <span>CLB Truyền Thông THPT Ninh Hải</span>
+      </a>
+      <button class="menu-btn" id="menuBtn">☰ Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#gioi-thieu">Giới thiệu</a></li>
+        <li><a href="#tam-nhin">Tầm nhìn</a></li>
+        <li><a href="#mang-hoat-dong">Các ban</a></li>
+        <li><a href="#tam-li">Tâm lí học đường</a></li>
+        <li><a href="#thu-vien-anh">Ảnh (20)</a></li>
+        <li><a href="#thu-vien-video">Video (20)</a></li>
+        <li><a href="#tham-gia">Tham gia</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO / TRANG CHỦ -->
+    <section id="trang-chu" class="hero">
+      <div class="container">
+        <div class="hero-logo-wrap">
+          <img src="logo.png" alt="Logo Trường THPT Ninh Hải" onerror="this.src='https://via.placeholder.com/160/0284c7/facc15?text=NINH+HAI'">
+        </div>
+        <div class="section-tag">✨ Hồ sơ giới thiệu chính thức • THPT Ninh Hải</div>
+        <h1>CÂU LẠC BỘ TRUYỀN THÔNG</h1>
+        <p class="hero-tagline">
+          Kết nối câu chuyện học đường <span>•</span> Lan tỏa giá trị tích cực
+        </p>
+        <p class="section-subtitle" style="margin: 0 auto;">
+          Không gian sáng tạo dành cho học sinh THPT Ninh Hải yêu thích nhiếp ảnh, quay dựng, thiết kế, viết lách và công nghệ số.
+        </p>
+        <div class="hero-actions">
+          <a href="#tham-gia" class="btn btn-primary">Tham gia ngay ✦</a>
+          <a href="#thu-vien-anh" class="btn btn-outline">Xem kho ảnh &amp; video</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. GIỚI THIỆU CHUNG -->
+    <section id="gioi-thieu">
+      <div class="container reveal">
+        <div class="section-tag">01 • Giới thiệu chung</div>
+        <h2 class="section-title">Cầu nối thông tin &amp; câu chuyện học đường</h2>
+        <div class="glass-card">
+          <p style="margin-bottom: 14px; font-size: 1.05rem;">
+            <strong>Câu lạc bộ Truyền thông</strong> là môi trường dành cho học sinh yêu thích sáng tạo nội dung, nhiếp ảnh, quay dựng video, thiết kế đồ họa, viết bài và công nghệ số. CLB hướng đến việc ghi lại những khoảnh khắc đáng nhớ, cập nhật hoạt động của nhà trường và kể những câu chuyện đẹp về thầy cô, học sinh cũng như đời sống học đường.
+          </p>
+          <p style="font-size: 1.05rem; color: var(--text-muted);">
+            Không chỉ là một nhóm phụ trách hình ảnh hay đăng bài, CLB mong muốn trở thành cầu nối thông tin giữa nhà trường và học sinh; đồng thời xây dựng một không gian truyền thông văn minh, sáng tạo, gần gũi và có trách nhiệm.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TẦM NHÌN VÀ SỨ MỆNH -->
+    <section id="tam-nhin">
+      <div class="container reveal">
+        <div class="section-tag">02 • Tầm nhìn &amp; Sứ mệnh</div>
+        <h2 class="section-title">Định hướng dài hạn</h2>
+        <div class="grid-2">
+          <div class="glass-card">
+            <div class="icon-badge">🔭</div>
+            <h3 style="margin-bottom: 12px; color: var(--ocean-deep);">Tầm nhìn</h3>
+            <p>
+              Xây dựng CLB Truyền thông trở thành đội ngũ học sinh năng động, có chuyên môn và bản sắc; từng bước phát triển hệ thống truyền thông số của nhà trường, trong đó website là nền tảng lưu trữ và giới thiệu những dấu ấn nổi bật của trường.
+            </p>
+          </div>
+          <div class="glass-card">
+            <div class="icon-badge">🌊</div>
+            <h3 style="margin-bottom: 12px; color: var(--ocean-deep);">Sứ mệnh</h3>
+            <ul class="clean-list">
+              <li>Ghi nhận và lan tỏa các hoạt động, thành tích, sự kiện và câu chuyện tích cực trong trường.</li>
+              <li>Tạo cơ hội để học sinh rèn luyện kỹ năng viết, chụp ảnh, quay phim, thiết kế, biên tập và làm việc nhóm.</li>
+              <li>Cung cấp thông tin rõ ràng, chính xác, dễ tiếp cận và phù hợp với môi trường giáo dục.</li>
+              <li>Góp phần xây dựng hình ảnh nhà trường hiện đại, thân thiện và giàu bản sắc.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CÁC MẢNG HOẠT ĐỘNG CHÍNH -->
+    <section id="mang-hoat-dong">
+      <div class="container reveal">
+        <div class="section-tag">03 • Các mảng hoạt động chính</div>
+        <h2 class="section-title">5 mảnh ghép tạo nên màu sắc CLB</h2>
+        <div class="grid-3">
+          <div class="glass-card">
+            <div class="icon-badge">✍️</div>
+            <h3 style="margin-bottom: 8px; color: var(--ocean-deep);">Nội dung &amp; biên tập</h3>
+            <p>Viết tin, bài giới thiệu, phỏng vấn, bản tin sự kiện và nội dung cho website, mạng xã hội.</p>
+          </div>
+          <div class="glass-card">
+            <div class="icon-badge">📸</div>
+            <h3 style="margin-bottom: 8px; color: var(--ocean-deep);">Nhiếp ảnh</h3>
+            <p>Chụp ảnh hoạt động, chân dung, sự kiện, phong trào và tư liệu hình ảnh của nhà trường.</p>
+          </div>
+          <div class="glass-card">
+            <div class="icon-badge">🎬</div>
+            <h3 style="margin-bottom: 8px; color: var(--ocean-deep);">Video &amp; hậu kỳ</h3>
+            <p>Quay dựng video recap, phóng sự ngắn, clip giới thiệu và sản phẩm truyền thông.</p>
+          </div>
+          <div class="glass-card">
+            <div class="icon-badge">🎨</div>
+            <h3 style="margin-bottom: 8px; color: var(--ocean-deep);">Thiết kế đồ họa</h3>
+            <p>Thiết kế poster, banner, infographic, ảnh bìa và bộ nhận diện cho các chương trình.</p>
+          </div>
+          <div class="glass-card">
+            <div class="icon-badge">💻</div>
+            <h3 style="margin-bottom: 8px; color: var(--ocean-deep);">Kỹ thuật website</h3>
+            <p>Quản trị giao diện, cập nhật bài viết, tối ưu hiển thị trên điện thoại và sắp xếp kho tư liệu số.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ĐỊNH HƯỚNG PHÁT TRIỂN WEBSITE -->
+    <section id="dinh-huong-web">
+      <div class="container reveal">
+        <div class="section-tag">04 • Định hướng phát triển website</div>
+        <h2 class="section-title">Cấu trúc website đề xuất</h2>
+        <p class="section-subtitle">
+          Website được định hướng là kênh thông tin chính thức, có tính hệ thống và lưu trữ lâu dài — trở thành thư viện số về hoạt động của nhà trường.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 28%;">Chuyên mục</th>
+                <th>Nội dung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Trang chủ</strong></td>
+                <td>Giới thiệu ngắn, tin nổi bật, sự kiện sắp diễn ra và các nội dung mới nhất.</td>
+              </tr>
+              <tr>
+                <td><strong>Giới thiệu CLB</strong></td>
+                <td>Mục tiêu, thành viên, các ban chuyên môn, hành trình và dấu ấn của CLB.</td>
+              </tr>
+              <tr>
+                <td><strong>Tin tức &amp; sự kiện</strong></td>
+                <td>Tin hoạt động trường, phong trào học sinh, cuộc thi, chương trình và thông báo.</td>
+              </tr>
+              <tr>
+                <td><strong>Thư viện ảnh</strong></td>
+                <td>Album theo sự kiện, năm học hoặc chủ đề; ảnh có chú thích và thông tin thời gian.</td>
+              </tr>
+              <tr>
+                <td><strong>Video</strong></td>
+                <td>Video recap, phóng sự, phỏng vấn, sản phẩm sáng tạo của CLB.</td>
+              </tr>
+              <tr>
+                <td><strong>Góc học sinh</strong></td>
+                <td>Bài viết, câu chuyện, tác phẩm và góc nhìn tích cực từ học sinh.</td>
+              </tr>
+              <tr>
+                <td><strong>Tâm lí học đường</strong></td>
+                <td>Chia sẻ cảm xúc, gỡ rối áp lực học tập, lắng nghe và lan tỏa năng lượng tích cực.</td>
+              </tr>
+              <tr>
+                <td><strong>Liên hệ &amp; cộng tác</strong></td>
+                <td>Thông tin liên hệ, biểu mẫu gửi tin/bài và đăng ký tham gia CLB.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NGUYÊN TẮC & 6. CÁCH THỨC VẬN HÀNH & 7. GIAI ĐOẠN ĐẦU -->
+    <section id="nguyen-tac">
+      <div class="container reveal">
+        <div class="grid-2">
+          <div class="glass-card">
+            <div class="section-tag">05 • Nguyên tắc nội dung &amp; hình ảnh</div>
+            <ul class="clean-list" style="margin-top: 10px;">
+              <li><strong>Chính xác:</strong> kiểm tra tên, thời gian, địa điểm và thông tin trước khi đăng tải.</li>
+              <li><strong>Tôn trọng:</strong> sử dụng hình ảnh, phát ngôn và thông tin cá nhân đúng mục đích; xin phép khi cần thiết.</li>
+              <li><strong>Tích cực:</strong> ưu tiên nội dung mang tính xây dựng, truyền cảm hứng và phù hợp với môi trường học đường.</li>
+              <li><strong>Nhất quán:</strong> sử dụng phong cách hình ảnh, màu sắc, kiểu chữ và cách trình bày thống nhất.</li>
+              <li><strong>Có trách nhiệm:</strong> không đăng nội dung chưa xác minh, gây hiểu lầm, xúc phạm hoặc vi phạm bản quyền.</li>
+            </ul>
+          </div>
+
+          <div class="glass-card">
+            <div class="section-tag">07 • Định hướng giai đoạn đầu</div>
+            <ul class="clean-list" style="margin-top: 10px;">
+              <li>Thống nhất tên gọi, logo, màu sắc và phong cách truyền thông của CLB.</li>
+              <li>Xây dựng website phiên bản cơ bản với các chuyên mục thiết yếu và giao diện thân thiện trên điện thoại.</li>
+              <li>Tạo lịch nội dung theo tháng, ưu tiên tin hoạt động và sự kiện của nhà trường.</li>
+              <li>Thực hiện các sản phẩm mẫu: bài giới thiệu CLB, album ảnh, video recap và bài viết chân dung.</li>
+              <li>Đánh giá mức độ tương tác, chất lượng nội dung và phản hồi để cải thiện định kỳ.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="glass-card" style="margin-top: 24px;">
+          <div class="section-tag">06 • Cách thức vận hành</div>
+          <p style="margin-bottom: 18px;">Mỗi hoạt động truyền thông được triển khai theo quy trình khép kín và phối hợp chéo linh hoạt giữa các ban chuyên môn:</p>
+          <div class="workflow-steps">
+            <span class="step-pill">1. Tiếp nhận kế hoạch</span>
+            <span class="step-pill">→ 2. Phân công nhân sự</span>
+            <span class="step-pill">→ 3. Tác nghiệp</span>
+            <span class="step-pill">→ 4. Chọn lọc &amp; biên tập</span>
+            <span class="step-pill">→ 5. Kiểm duyệt</span>
+            <span class="step-pill">→ 6. Đăng tải</span>
+            <span class="step-pill">→ 7. Lưu trữ tư liệu</span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">
+            CLB khuyến khích thành viên học từ thực tế, chia sẻ kinh nghiệm và xây dựng kho tài liệu nội bộ gồm ảnh, video, mẫu thiết kế, hướng dẫn kỹ thuật và quy chuẩn đăng bài.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC THÊM MỚI: TÂM LÍ HỌC ĐƯỜNG -->
+    <section id="tam-li">
+      <div class="container reveal">
+        <div class="psych-banner">
+          <div class="section-tag" style="background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.35);">
+            💙 Chuyên mục mới • Tâm lí học đường
+          </div>
+          <h2 style="font-size: clamp(1.8rem, 3.2vw, 2.4rem); margin-bottom: 12px; font-weight: 800;">
+            Trạm Lắng Nghe — Ở đây có tụi mình nghe bạn kể
+          </h2>
+          <p style="max-width: 720px; opacity: 0.94; font-size: 1.02rem;">
+            Tuổi học trò không chỉ có điểm số và deadline. Đây là góc nhỏ an toàn để bạn sẻ chia những áp lực thi cử, chuyện bạn bè, định hướng tương lai hay đơn giản là tìm lại sự bình yên sau một ngày dài.
+          </p>
+
+          <div class="psych-grid">
+            <div class="psych-card">
+              <h4>🌤 Hộp thư ẩn danh</h4>
+              <p style="font-size: 0.94rem; opacity: 0.9;">Nơi bạn có thể gửi gắm tâm sự hoàn toàn bảo mật và nhận những lời hồi đáp nhẹ nhàng, tích cực.</p>
+            </div>
+            <div class="psych-card">
+              <h4>🎧 Podcast &amp; Chữa lành</h4>
+              <p style="font-size: 0.94rem; opacity: 0.9;">Những tập chia sẻ ngắn về cách vượt qua áp lực học tập, cân bằng cảm xúc và yêu thương bản thân hơn.</p>
+            </div>
+            <div class="psych-card">
+              <h4>🤝 Kết nối &amp; Đồng hành</h4>
+              <p style="font-size: 0.94rem; opacity: 0.9;">Cập nhật các mẹo quản lý thời gian, kỹ năng giao tiếp và thông tin hỗ trợ từ tổ tư vấn tâm lí nhà trường.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THƯ VIỆN ẢNH (anh1.png -> anh20.png) -->
+    <section id="thu-vien-anh">
+      <div class="container reveal">
+        <div class="section-tag">📸 Thư viện ảnh</div>
+        <h2 class="section-title">Khoảnh khắc học đường (Ảnh 1 – 20)</h2>
+        <p class="section-subtitle">
+          Bấm vào từng ảnh để xem phóng to. Bạn chỉ cần chép các file từ <code>anh1.png</code> đến <code>anh20.png</code> vào cùng thư mục với file HTML này.
+        </p>
+        <div class="media-grid" id="photoGallery"></div>
+      </div>
+    </section>
+
+    <!-- THƯ VIỆN VIDEO (vid1.mp4 -> vid20.mp4) -->
+    <section id="thu-vien-video">
+      <div class="container reveal">
+        <div class="section-tag">🎬 Thư viện video</div>
+        <h2 class="section-title">Thước phim &amp; Recap (Video 1 – 20)</h2>
+        <p class="section-subtitle">
+          Tổng hợp các clip sự kiện, phóng sự ngắn và sản phẩm sáng tạo của CLB (<code>vid1.mp4</code> → <code>vid20.mp4</code>).
+        </p>
+        <div class="video-grid" id="videoGallery"></div>
+      </div>
+    </section>
+
+    <!-- 8. LỜI MỜI THAM GIA -->
+    <section id="tham-gia">
+      <div class="container reveal">
+        <div class="glass-card" style="text-align: center; padding: 48px 28px; background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(224,242,254,0.85));">
+          <div class="section-tag">08 • Lời mời tham gia</div>
+          <h2 class="section-title" style="margin-bottom: 16px;">Còn bạn, bạn sẵn sàng viết nên câu chuyện cùng tụi mình chưa?</h2>
+          <p style="max-width: 760px; margin: 0 auto 28px; font-size: 1.05rem; color: var(--text-muted);">
+            Nếu bạn yêu thích kể chuyện bằng hình ảnh, muốn thử sức với máy ảnh, video, thiết kế, viết lách hoặc công nghệ website, CLB Truyền thông luôn chào đón tinh thần học hỏi và sự chủ động của bạn. Bạn không cần phải giỏi ngay từ đầu. Điều quan trọng là thái độ trách nhiệm, sự sáng tạo và mong muốn cùng tập thể tạo nên những sản phẩm có ý nghĩa.
+          </p>
+          <a href="#trang-chu" class="btn btn-primary" onclick="alert('Bạn có thể thay đường link này bằng Google Form đăng ký thành viên CLB nhé!')">
+            Đăng ký cộng tác cùng CLB 🚀
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="slogan-big">
+        CLB TRUYỀN THÔNG – LƯU GIỮ KHOẢNH KHẮC, KẾT NỐI CỘNG ĐỒNG, LAN TỎA GIÁ TRỊ.
+      </div>
+      <p style="font-size: 0.9rem; opacity: 0.8;">© 2026 Câu lạc bộ Truyền thông – Trường THPT Ninh Hải, Khánh Hòa</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox xem ảnh -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">×</button>
+    <img id="lightboxImg" src="" alt="Xem ảnh phóng to">
+  </div>
+
+  <script>
+    // 1. Tạo các hạt sparkle bay bổng trên nền bloom
+    const bloomCanvas = document.getElementById('bloomCanvas');
+    for (let i = 0; i < 20; i++) {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.animationDelay = (Math.random() * 4) + 's';
+      s.style.animationDuration = (3 + Math.random() * 4) + 's';
+      bloomCanvas.appendChild(s);
+    }
+
+    // 2. Tự động render 20 ảnh: anh1.png -> anh20.png
+    const photoGallery = document.getElementById('photoGallery');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    for (let i = 1; i <= 20; i++) {
+      const item = document.createElement('div');
+      item.className = 'media-item';
+      const imgPath = `anh${i}.png`;
+      item.innerHTML = `
+        <img src="${imgPath}" alt="Ảnh ${i}" loading="lazy"
+             onerror="this.src='https://via.placeholder.com/400x300/e0f2fe/0284c7?text=anh${i}.png'">
+        <div class="media-caption">Khoảnh khắc #${i}</div>
+      `;
+      item.addEventListener('click', () => {
+        lightboxImg.src = item.querySelector('img').src;
+        lightbox.classList.add('active');
+      });
+      photoGallery.appendChild(item);
+    }
+
+    lightboxClose.addEventListener('click', () => lightbox.classList.remove('active'));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.classList.remove('active');
+    });
+
+    // 3. Tự động render 20 video: vid1.mp4 -> vid20.mp4
+    const videoGallery = document.getElementById('videoGallery');
+    for (let i = 1; i <= 20; i++) {
+      const card = document.createElement('div');
+      card.className = 'video-card';
+      card.innerHTML = `
+        <video controls preload="metadata">
+          <source src="vid${i}.mp4" type="video/mp4">
+          Trình duyệt của bạn không hỗ trợ phát video.
+        </video>
+        <div class="video-info">
+          <span>Video #${i}</span>
+          <span class="video-badge">vid${i}.mp4</span>
+        </div>
+      `;
+      videoGallery.appendChild(card);
+    }
+
+    // 4. Menu mobile toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // 5. Hiệu ứng xuất hiện mượt mà khi cuộn trang
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
+Lưu ý nhỏ khi chạy:
+
+Logo: Đổi tên ảnh logo bạn gửi thành logo.png và đặt chung thư mục với file HTML (nếu bạn lưu tên khác thì sửa lại src="logo.png").
+
+Ảnh & Video: Đúng theo cấu trúc bạn yêu cầu anh1.png → anh20.png và vid1.mp4 → vid20.mp4. Nếu ảnh nào chưa kịp chép vào, code sẽ tự hiện khung tạm xanh nhạt ghi tên file để bạn dễ quản lý.   
+Gioi_thieu_CLB_Truyen_thong_dinh_huong_website.docx
++ 1
+
+Khi nào cần thêm mục mới (như ban chủ nhiệm, form Google Forms thật, hay bài viết chi tiết cho mục Tâm lí học đường), bạn cứ gửi nội dung mình gắn thêm vào nhé!
+
+hình ảnh ấy tạo thành 1 cái hệ thống cây animation nhiều vô và nền sau mở đầu là 1 vid mờ ở cạnh dưới và thêm 1 <img bên phải là 3s là ảnh clb truyền thông với mã là intro1.png , intro2.png đến 5 . và đằng sau là băng cát sét thước phim hình ảnh của anh1-anh20 và vid1 đếnvid20 trộn hòa lẫn tạo nên vừa thú vị và phong cách của năng lượng tuổi trẻ . cuối cùng hiệu ứng phải thật bay bỗng toát lên tuổi trẻ học sinh và tôi lưu trong 1 tệp là : tepintro là tệp ảnh intro , tepanh ( là 20 ảnh ) tepvideo ( là 20 vid )
+
+Your HTML file is ready
+
+Biểu tượng HTML
+index
+ HTML 
+Mình đã nâng cấp và xuất hẳn ra file index.html hoàn chỉnh với đầy đủ hiệu ứng và cấu trúc thư mục bạn yêu cầu:
+
+Nền mở đầu (Hero) có video mờ ở cạnh dưới: Tự động phát tepvideo/vid1.mp4 mờ dần lên trên tạo chiều sâu bay bổng.
+
+Khung ảnh Intro bên phải chuyển cảnh 3 giây/ảnh: Tự động xoay vòng tepintro/intro1.png → tepintro/intro5.png kèm thanh tiến trình 3s phát sáng bên dưới.
+
+Băng cát-sét / thước phim trộn lẫn ảnh & video: Đan xen tự động toàn bộ tepanh/anh1.png → anh20.png và tepvideo/vid1.mp4 → vid20.mp4 thành 2 dải phim chạy ngược chiều nhau (có cả dải phim mờ trôi phía sau Hero). Rê chuột vào là dải băng tạm dừng để xem kỹ.
+
+Hệ thống cây animation (Animation Tree): Trình bày toàn bộ các mục từ file Word theo trục dọc có các nút phát sáng ở giữa, nhánh tỏa sang hai bên kèm hiệu ứng bloom xanh nước biển – vàng nắng đúng chất năng lượng tuổi trẻ học sinh.   
+Gioi_thieu_CLB_Truyen_thong_dinh_huong_website.docx
+
+Giữ nguyên các mục đầy đủ: Bảng cấu trúc website, chuyên mục Tâm lí học đường, kho 20 ảnh (bấm phóng to Lightbox) và kho 20 video có trình phát riêng.
+
+Cấu trúc thư mục bạn cần sắp xếp
+Đặt file index.html cùng cấp với 3 thư mục sau:
+
+Directory tree
+
+Tree
+
+Mã
+
+index.html
+
+Copy path
+
+tepintro/
+
+Copy path
+
+logo.png (logo trường THPT Ninh Hải)
+
+Copy path
+
+intro1.png
+
+Copy path
+
+... đến intro5.png
+
+Copy path
+
+tepanh/
+
+Copy path
+
+anh1.png
+
+Copy path
+
+... đến anh20.png
+
+Copy path
+
+tepvideo/
+
+Copy path
+
+vid1.mp4
+
+Copy path
+
+... đến vid20.mp4
+
+Copy path
+Khi mở file lên, nếu bạn muốn thay video nền mở đầu bằng một file khác (ví dụ vid5.mp4), chỉ cần sửa dòng <source src="tepvideo/vid1.mp4"> ở đầu phần #trang-chu là được.
+
+thêm nè intro là chúng ta chạy ảnh 5 tấm ảnh intro cạnh và khi kéo xuống tạo ra animation kéo và phần mở đầu tạo ra cái băng chạy từ trái qua phải chạy ảnh và vid và ở dưới mở đầu cũng vậy
+
+Your HTML file is ready
+
+Biểu tượng HTML
+index-v2
+ HTML 
+Mình đã cập nhật xong phiên bản index-v2.html với đúng các hiệu ứng mới bạn yêu cầu:
+
+5 tấm ảnh Intro xếp cạnh nhau bên phải (tepintro/intro1.png → intro5.png): Tự động phóng to, phát sáng viền vàng-xanh nổi bật lần lượt từng tấm mỗi 3 giây (kèm thanh tiến trình bên dưới và có thể bấm chọn trực tiếp từng tấm).
+
+Animation kéo xuống (Scroll Parallax): Khi bạn cuộn trang xuống, 5 tấm ảnh intro sẽ tự động tản nhẹ sang hai bên, trượt theo chiều sâu và xoay góc mượt mà theo nhịp cuộn.
+
+2 dải băng chạy từ trái qua phải ở cả ĐẦU và DƯỚI phần mở đầu: Cả phía trên cùng và ngay dưới cùng của Hero đều có một dải băng chạy từ trái qua phải (scrollLeftToRight), trộn lẫn ảnh (tepanh/anh1..20.png) và video (tepvideo/vid1..20.mp4). Rê chuột vào băng sẽ tạm dừng để xem kỹ.
+
+Giữ nguyên toàn bộ phần đã có: Video mờ ở cạnh dưới nền mở đầu (tepvideo/vid1.mp4), dải băng cát-sét thước phim, hệ thống cây animation đầy đủ nội dung hồ sơ CLB, mục Tâm lí học đường, kho 20 ảnh Lightbox và kho 20 video.   
+Gioi_thieu_CLB_Truyen_thong_dinh_huong_website.docx
+
+Bạn chỉ cần đặt index-v2.html chung cấp với 3 thư mục tepintro/, tepanh/ và tepvideo/ rồi mở lên trải nghiệm là mượt ngay!
+
+lấy từ mẫu du học ấy để làm intro
+
+Mình đã dựng lại phần mở đầu (Intro) theo phong cách hồ sơ hành trình 5 phần — kết hợp hiệu ứng 3D, đổi dáng/nổi bật ảnh mỗi 4 giây, parallax khi cuộn trang, bản đồ vệ tinh ghim vị trí kiểu Google Maps và dải băng chạy trộn ảnh/video — áp dụng cho CLB Truyền Thông THPT Ninh Hải và xuất sẵn thành file index-v3.html.
+
+Các điểm nổi bật đã đưa vào index-v3.html
+Intro 5 chương tương tác: Chuyển đổi qua lại giữa 01. Xuất thân, 02. Học vấn & Rèn luyện, 03. Hành trang CLB, 04. Dự định tương lai và 05. Kết nối, đặt trên nền video mờ cạnh dưới cùng hai dải băng chạy ngang đan xen ảnh & video.
+
+5 ảnh Intro cạnh nhau (3D + đổi dáng mỗi 4s): Tải từ tepintro/intro1.png – intro5.png, tự động làm nổi bật từng khung ảnh sau mỗi 4 giây (có thanh tiến trình chạy theo) kèm nghiêng 3D theo chuột và chuyển động parallax khi kéo xuống.
+
+Bản đồ vệ tinh ghim vị trí: Cho phép bấm chọn các ghim (THPT Ninh Hải, Biển Ninh Chữ, Studio & Web Lab) để cập nhật thông tin chi tiết ngay bên cạnh.
+
+Giữ nguyên toàn bộ nội dung & kho tư liệu: Hệ thống cây hành trình, bảng cấu trúc website, chuyên mục Tâm lí học đường, băng cát-sét cùng thư viện ảnh (tepanh/anh1..20.png) và video (tepvideo/vid1..20.mp4).
+
+Bạn muốn chỉnh thêm chi tiết nào (ví dụ: đổi tên các ghim trên bản đồ, thêm hiệu ứng cho từng dáng ảnh hoặc gắn link Google Form thật ở nút đăng ký) thì cứ bảo mình nhé!
+
+không cần bản đồ vệ tinh nhen
+
+File HTML mới đã bỏ phần bản đồ vệ tinh của bạn đã sẵn sàng:
+
+Biểu tượng HTML
+index-v4
+ HTML 
+Mình đã gỡ sạch phần bản đồ vệ tinh trong index-v4.html (xóa mục trên thanh menu, nút bấm ở phần mở đầu, toàn bộ khung bản đồ, CSS và mã JS liên quan). Phần Intro 5 chương kèm 5 ảnh 3D đổi dáng mỗi 4 giây, hai dải băng chạy ngang, băng cát-sét, cây hành trình và thư viện ảnh/video đều được giữ nguyên.   
+index-v3.html
+
+Nếu bạn muốn chỉnh thêm màu sắc, tốc độ chuyển ảnh hay thêm/bớt mục nào khác thì cứ báo mình nhé!
+
+cho nó chạy trong html lun ko cần chuyển lun và làm sao cho nhiều animation 3D nhé đặt biệt là mỗi mục ít nhất 2 ảnh ví dụ và các hình ảnh đc thêm vào
+
+File HTML chạy trực tiếp trên trình duyệt của bạn đã sẵn sàng:
+
+Biểu tượng HTML
+index-v5
+ HTML 
+Mình đã cập nhật trong index-v5.html để chạy thẳng bằng HTML/CSS/JS thuần mà không cần chuyển đổi gì thêm, tăng cường hiệu ứng 3D và đảm bảo mỗi mục đều có ít nhất 2 ảnh ví dụ cùng các hình ảnh bổ sung:
+
+Hiệu ứng Animation 3D nhiều lớp: Nền Bloom bay bổng theo trục 3D (translate3d + xoay nhẹ), sân khấu 5 ảnh Intro nổi khối translateZ + tự đổi dáng mỗi 4 giây + nghiêng theo chuột và cuộn trang, cùng hiệu ứng .tilt-3d nghiêng 3 chiều (rotateX / rotateY) khi rê chuột qua thẻ nhánh, thẻ Tâm lí học đường, thẻ video và ảnh.
+
+Mỗi mục có ít nhất 2 ảnh ví dụ: Mỗi nhánh trên cây hành trình, mỗi hàng trong bảng Cấu trúc website đề xuất (2 ảnh/chuyên mục), mỗi thẻ Tâm lí học đường (2 ảnh/thẻ) và phần Lời mời tham gia (2 ảnh) đều có ảnh ví dụ đi kèm; phần Intro còn có 3 ảnh minh họa đổi theo từng chương.
+
+Hình ảnh bổ sung & hiển thị tức thì: Mở rộng kho ảnh lên 24 ô (bao gồm ảnh bổ sung #21–#24), đồng thời tích hợp sẵn ảnh minh họa SVG tự động hiển thị nếu mở file độc lập mà chưa có đủ file ảnh trong tepanh/ hay tepintro/ (nếu có file thật ở đúng thư mục, trình duyệt sẽ ưu tiên tải file thật và bấm vào ảnh nào cũng mở Lightbox xem phóng to).
+
+Bạn muốn tinh chỉnh thêm góc nghiêng 3D, tốc độ xoay hay thay đổi danh sách ảnh nào nữa không?
+
+nền sau là 1 <vid> nha và thêm hiệu ứng xung quanh và làm hồ sơ cây nhỏ lại và phần mục tâm lí học đường thì viết dùm tôi và tôi sẽ tự chèn ảnh
+
+File HTML đã cập nhật theo đúng yêu cầu của bạn:
+
+Biểu tượng HTML
+index-v6
+ HTML 
+Trong index-v6.html, mình đã chỉnh lại các phần sau:
+
+Nền sau dùng 1 <video> toàn trang: Đặt một thẻ <video autoplay muted loop playsinline> ở lớp nền cố định (position: fixed) phía sau toàn trang kèm lớp phủ chuyển sắc dịu để chữ vẫn dễ đọc.
+
+Thêm hiệu ứng xung quanh 3D: Bổ sung các vòng quỹ đạo xoay 3D (.aura-ring), quả cầu ánh sáng Bloom chuyển động 3 chiều (translate3d), hạt sparkle lấp lánh và hiệu ứng nghiêng 3D (.tilt-3d) khi rê chuột.
+
+Hồ sơ cây nhỏ gọn hơn: Thu hẹp chiều rộng trục cây (.anim-tree), giảm đệm và cỡ chữ nhánh để tổng thể gọn mắt và đỡ tốn chiều dọc hơn.
+
+Mục Tâm lí học đường viết hoàn chỉnh & chừa ô tự chèn ảnh: Mình đã viết sẵn nội dung giới thiệu Trạm Lắng Nghe và 3 nhánh (Hộp thư sẻ chia ẩn danh, Bài viết & Audio chữa lành, Đồng hành & Kết nối hỗ trợ), đồng thời chừa sẵn các khung .user-slot để bạn tự chèn ảnh của riêng mình vào.
+
+Khi bạn tự chèn ảnh vào phần Tâm lí học đường, bạn muốn gắn thêm hiệu ứng lightbox phóng to khi bấm vào từng ảnh đó luôn không?
+
+
+Đã đạt đến hạn mức. Đặt lại vào 23:54
+Đã đạt đến hạn mức · Đặt lại vào 23:54
+Xem mức sử dụng
+Nâng cấp
+
+
+
+
+
+Gemini là một AI và có thể mắc sai sót.
+
+Đang phân tích
 <!DOCTYPE html>
 <html lang="vi" class="scroll-smooth">
 <head>
@@ -18,13 +1323,13 @@
       --accent-sun: #facc15;
       --accent-red: #e11d48;
       --bg-dark: #031525;
-      --bg-card: rgba(255, 255, 255, 0.86);
-      --glass-border: rgba(255, 255, 255, 0.78);
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.82);
       --text-main: #0f172a;
       --text-muted: #475569;
       --shadow-bloom: 0 24px 60px -12px rgba(14, 165, 233, 0.38);
-      --radius-lg: 24px;
-      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-md: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,14 +1337,42 @@
     body {
       font-family: 'Be Vietnam Pro', sans-serif;
       color: var(--text-main);
-      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 45%, #f8fafc 100%);
+      background: #021424;
       overflow-x: hidden;
-      line-height: 1.65;
+      line-height: 1.62;
       perspective: 1600px;
     }
 
-    /* ===== HIỆU ỨNG NỀN BLOOM 3D BAY BỔNG ===== */
-    .bloom-canvas {
+    /* ===== NỀN SAU LÀ 1 <video> TOÀN TRANG + LỚP PHỦ & HIỆU ỨNG XUNG QUANH ===== */
+    .global-bg-video {
+      position: fixed;
+      inset: 0;
+      z-index: -4;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .global-bg-video video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(3px) saturate(1.25) brightness(0.72);
+      transform: scale(1.06);
+    }
+
+    .global-bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.24), transparent 50%),
+        radial-gradient(circle at 82% 72%, rgba(250, 204, 21, 0.14), transparent 52%),
+        linear-gradient(180deg, rgba(2, 20, 36, 0.52) 0%, rgba(224, 242, 254, 0.84) 36%, rgba(240, 249, 255, 0.92) 100%);
+    }
+
+    /* ===== HIỆU ỨNG XUNG QUANH BAY BỔNG 3D ===== */
+    .surround-fx {
       position: fixed;
       inset: 0;
       z-index: -2;
@@ -51,20 +1384,38 @@
     .bloom-orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(85px);
-      opacity: 0.55;
+      filter: blur(80px);
+      opacity: 0.48;
       animation: floatOrb3D 18s ease-in-out infinite alternate;
     }
 
-    .orb-1 { width: 520px; height: 520px; background: radial-gradient(circle, #38bdf8 0%, rgba(2, 132, 199, 0) 70%); top: -120px; left: -100px; animation-duration: 20s; }
-    .orb-2 { width: 440px; height: 440px; background: radial-gradient(circle, #0284c7 0%, rgba(3, 105, 161, 0) 70%); top: 35%; right: -120px; animation-duration: 24s; animation-delay: -5s; }
-    .orb-3 { width: 380px; height: 380px; background: radial-gradient(circle, #facc15 0%, rgba(250, 204, 21, 0) 70%); opacity: 0.25; bottom: 10%; left: 10%; animation-duration: 22s; animation-delay: -8s; }
-    .orb-4 { width: 520px; height: 520px; background: radial-gradient(circle, #7dd3fc 0%, rgba(125, 211, 252, 0) 70%); bottom: -150px; right: 15%; animation-duration: 26s; }
+    .orb-1 { width: 460px; height: 460px; background: radial-gradient(circle, #38bdf8 0%, rgba(2, 132, 199, 0) 70%); top: -110px; left: -100px; animation-duration: 20s; }
+    .orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, #0284c7 0%, rgba(3, 105, 161, 0) 70%); top: 38%; right: -110px; animation-duration: 24s; animation-delay: -5s; }
+    .orb-3 { width: 340px; height: 340px; background: radial-gradient(circle, #facc15 0%, rgba(250, 204, 21, 0) 70%); opacity: 0.24; bottom: 12%; left: 12%; animation-duration: 22s; animation-delay: -8s; }
+    .orb-4 { width: 460px; height: 460px; background: radial-gradient(circle, #7dd3fc 0%, rgba(125, 211, 252, 0) 70%); bottom: -140px; right: 16%; animation-duration: 26s; }
 
     @keyframes floatOrb3D {
       0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-      50% { transform: translate3d(45px, -35px, 60px) scale(1.12) rotate(8deg); }
-      100% { transform: translate3d(-30px, 40px, -40px) scale(0.95) rotate(-6deg); }
+      50% { transform: translate3d(40px, -30px, 50px) scale(1.1) rotate(8deg); }
+      100% { transform: translate3d(-28px, 35px, -30px) scale(0.95) rotate(-6deg); }
+    }
+
+    .aura-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(56, 189, 248, 0.42);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.18), inset 0 0 24px rgba(250, 204, 21, 0.08);
+      animation: orbitRing 28s linear infinite;
+    }
+
+    .ring-1 { width: 220px; height: 220px; top: 18%; left: 6%; }
+    .ring-2 { width: 300px; height: 300px; top: 56%; right: 5%; animation-direction: reverse; animation-duration: 34s; }
+    .ring-3 { width: 160px; height: 160px; bottom: 16%; left: 22%; animation-duration: 22s; }
+
+    @keyframes orbitRing {
+      0% { transform: rotate3d(1, 1, 0, 0deg) scale(1); }
+      50% { transform: rotate3d(1, -1, 0.4, 180deg) scale(1.08); }
+      100% { transform: rotate3d(1, 1, 0, 360deg) scale(1); }
     }
 
     .sparkle {
@@ -72,13 +1423,13 @@
       width: 6px; height: 6px;
       background: #fff;
       border-radius: 50%;
-      box-shadow: 0 0 12px 3px rgba(56, 189, 248, 0.9);
+      box-shadow: 0 0 12px 3px rgba(56, 189, 248, 0.95);
       animation: twinkle3D 4s ease-in-out infinite;
     }
 
     @keyframes twinkle3D {
-      0%, 100% { opacity: 0.2; transform: translate3d(0, 0, 0) scale(0.8); }
-      50% { opacity: 1; transform: translate3d(8px, -22px, 30px) scale(1.35); }
+      0%, 100% { opacity: 0.25; transform: translate3d(0, 0, 0) scale(0.8); }
+      50% { opacity: 1; transform: translate3d(8px, -22px, 30px) scale(1.4); }
     }
 
     /* ===== NAVBAR GLASSMORPHISM 3D ===== */
@@ -95,14 +1446,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--glass-border);
       border-radius: 999px;
       padding: 10px 20px;
-      box-shadow: 0 12px 34px rgba(2, 132, 199, 0.16);
-      transition: transform 0.3s ease;
+      box-shadow: 0 12px 34px rgba(2, 132, 199, 0.18);
     }
 
     .brand {
@@ -121,7 +1471,7 @@
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--ocean-bright);
-      box-shadow: 0 0 14px rgba(14, 165, 233, 0.4);
+      box-shadow: 0 0 14px rgba(14, 165, 233, 0.45);
       animation: spinSlow3D 14s linear infinite;
     }
 
@@ -163,29 +1513,11 @@
       justify-content: space-between;
       padding-top: 84px;
       overflow: hidden;
-      background: radial-gradient(circle at 20% 20%, rgba(14,165,233,0.25), transparent 55%),
-                  linear-gradient(180deg, #021424 0%, #052e4e 58%, #0284c7 100%);
+      background: radial-gradient(circle at 20% 20%, rgba(14,165,233,0.22), transparent 55%),
+                  linear-gradient(180deg, rgba(2,20,36,0.72) 0%, rgba(5,46,78,0.66) 58%, rgba(2,132,199,0.58) 100%);
       color: #fff;
       transform-style: preserve-3d;
       perspective: 1600px;
-    }
-
-    .hero-bg-video-wrap {
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 58%;
-      z-index: 1;
-      overflow: hidden;
-      pointer-events: none;
-      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.92) 15%, rgba(0,0,0,0.35) 65%, transparent 100%);
-      mask-image: linear-gradient(to top, rgba(0,0,0,0.92) 15%, rgba(0,0,0,0.35) 65%, transparent 100%);
-    }
-
-    .hero-bg-video-wrap video {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      filter: blur(4px) saturate(1.25) brightness(0.8);
-      transform: scale(1.06);
     }
 
     .edge-ribbon {
@@ -259,8 +1591,8 @@
     }
 
     .chapter-tab {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(125,211,252,0.35);
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(125,211,252,0.38);
       color: #e0f2fe;
       padding: 6px 13px;
       border-radius: 999px;
@@ -316,41 +1648,30 @@
       color: rgba(240, 249, 255, 0.95);
     }
 
-    /* Dải ảnh ví dụ nhỏ ngay dưới khung chương Intro (ít nhất 2+ ảnh mỗi chương) */
-    .chapter-mini-gallery {
+    /* Khung chèn ảnh ví dụ trống để người dùng tự chèn ảnh */
+    .user-photo-slots {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-bottom: 20px;
-      transform: translateZ(20px);
+      margin-top: 14px;
     }
 
-    .chapter-mini-thumb {
-      border-radius: 14px;
-      overflow: hidden;
-      aspect-ratio: 16 / 10;
-      border: 1.5px solid rgba(125, 211, 252, 0.55);
-      background: #062c4b;
-      position: relative;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    .user-slot {
+      border: 1.5px dashed rgba(14, 165, 233, 0.55);
+      background: rgba(224, 242, 254, 0.45);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ocean-deep);
+      text-align: center;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
     }
 
-    .chapter-mini-thumb:hover {
-      transform: translateY(-5px) scale(1.06) rotateY(6deg);
-      border-color: var(--accent-sun);
-      z-index: 5;
-    }
-
-    .chapter-mini-thumb img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
-
-    .chapter-mini-thumb span {
-      position: absolute; bottom: 5px; left: 6px;
-      font-size: 0.65rem; font-weight: 700;
-      background: rgba(2, 20, 36, 0.78); color: #fef08a;
-      padding: 2px 7px; border-radius: 99px;
+    .user-slot:hover {
+      transform: translateY(-3px) translateZ(12px);
+      border-color: var(--ocean-bright);
+      background: rgba(224, 242, 254, 0.8);
     }
 
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; transform: translateZ(20px); }
@@ -431,17 +1752,17 @@
 
     /* ===== BĂNG CÁT-SÉT 3D ===== */
     .cassette-section {
-      background: linear-gradient(180deg, #052642 0%, #02182b 100%);
+      background: linear-gradient(180deg, rgba(5, 38, 66, 0.9) 0%, rgba(2, 24, 43, 0.94) 100%);
       color: #fff;
-      padding: 72px 0;
+      padding: 68px 0;
       overflow: hidden;
       perspective: 1400px;
     }
 
-    .cassette-header { text-align: center; max-width: 780px; margin: 0 auto 32px; padding: 0 20px; }
+    .cassette-header { text-align: center; max-width: 780px; margin: 0 auto 30px; padding: 0 20px; }
 
     .cassette-deck {
-      padding: 24px 0;
+      padding: 22px 0;
       background: rgba(255, 255, 255, 0.04);
       border-top: 3px dashed rgba(56, 189, 248, 0.45);
       border-bottom: 3px dashed rgba(56, 189, 248, 0.45);
@@ -480,147 +1801,104 @@
     }
     .reel-tag.vid { background: rgba(225, 29, 72, 0.88); }
 
-    /* ===== HỆ THỐNG CÂY 3D & ẢNH VÍ DỤ CHO MỖI MỤC ===== */
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-    section.content-sec { padding: 80px 0; perspective: 1400px; }
+    /* ===== HỆ THỐNG CÂY NHỎ GỌN HƠN (COMPACT 3D TREE) ===== */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    section.content-sec { padding: 68px 0; perspective: 1400px; }
 
     .section-tag {
       display: inline-flex; align-items: center; gap: 6px;
       background: rgba(14, 165, 233, 0.14); color: var(--ocean-deep);
-      font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em;
-      padding: 6px 16px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.35); margin-bottom: 14px;
+      font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 5px 14px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.35); margin-bottom: 10px;
     }
 
     .section-title {
-      font-size: clamp(1.85rem, 3.5vw, 2.65rem); font-weight: 800; letter-spacing: -0.03em;
-      color: #0c4a6e; margin-bottom: 16px; line-height: 1.2;
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem); font-weight: 800; letter-spacing: -0.03em;
+      color: #0c4a6e; margin-bottom: 12px; line-height: 1.2;
     }
 
-    .section-subtitle { color: var(--text-muted); font-size: 1.05rem; max-width: 720px; margin-bottom: 36px; }
+    .section-subtitle { color: var(--text-muted); font-size: 0.98rem; max-width: 680px; margin-bottom: 28px; }
 
-    .anim-tree { position: relative; max-width: 1040px; margin: 0 auto; padding: 24px 0; transform-style: preserve-3d; }
+    .anim-tree { position: relative; max-width: 820px; margin: 0 auto; padding: 14px 0; transform-style: preserve-3d; }
     .anim-tree::before {
-      content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; transform: translateX(-50%);
+      content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; transform: translateX(-50%);
       background: linear-gradient(180deg, #38bdf8, #0284c7, #facc15, #0ea5e9);
-      border-radius: 99px; box-shadow: 0 0 18px rgba(14, 165, 233, 0.55);
+      border-radius: 99px; box-shadow: 0 0 16px rgba(14, 165, 233, 0.55);
     }
 
-    .tree-branch { position: relative; width: 50%; padding: 18px 40px; transform-style: preserve-3d; }
+    .tree-branch { position: relative; width: 50%; padding: 10px 26px; transform-style: preserve-3d; }
     .tree-branch.left { left: 0; text-align: right; }
     .tree-branch.right { left: 50%; text-align: left; }
 
     .tree-node {
-      position: absolute; top: 34px; width: 22px; height: 22px; border-radius: 50%;
-      background: #fff; border: 4px solid var(--ocean-bright);
-      box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.25), 0 0 20px rgba(14, 165, 233, 0.7);
+      position: absolute; top: 24px; width: 16px; height: 16px; border-radius: 50%;
+      background: #fff; border: 3px solid var(--ocean-bright);
+      box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.25), 0 0 16px rgba(14, 165, 233, 0.7);
       z-index: 3; animation: pulseNode3D 2.8s ease-in-out infinite;
     }
-    .tree-branch.left .tree-node { right: -11px; }
-    .tree-branch.right .tree-node { left: -11px; }
+    .tree-branch.left .tree-node { right: -8px; }
+    .tree-branch.right .tree-node { left: -8px; }
 
     @keyframes pulseNode3D {
       0%, 100% { transform: scale(1) translateZ(0); }
-      50% { transform: scale(1.24) translateZ(16px); }
+      50% { transform: scale(1.22) translateZ(14px); }
     }
 
     .tree-card {
       background: var(--bg-card); backdrop-filter: blur(14px); border: 1px solid var(--glass-border);
-      border-radius: var(--radius-lg); padding: 24px;
-      box-shadow: 0 16px 38px rgba(2, 132, 199, 0.14);
+      border-radius: 18px; padding: 16px 18px; font-size: 0.9rem;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.14);
       transform-style: preserve-3d;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
     }
     .tree-card:hover {
-      transform: translateY(-8px) translateZ(24px) rotateX(3deg);
+      transform: translateY(-6px) translateZ(20px) rotateX(3deg);
       box-shadow: var(--shadow-bloom);
     }
-    .tree-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; text-align: left; }
-    .tree-card li { position: relative; padding-left: 20px; }
-    .tree-card li::before { content: "✦"; position: absolute; left: 0; color: var(--ocean-bright); font-weight: 800; }
-
-    /* Lưới ảnh ví dụ bên trong mỗi mục (>= 2 ảnh/mục) */
-    .card-example-photos {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: 16px;
-      transform-style: preserve-3d;
-    }
-
-    .example-photo-box {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      aspect-ratio: 16 / 10;
-      border: 1.5px solid rgba(14, 165, 233, 0.3);
-      background: #e0f2fe;
-      cursor: pointer;
-      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.14);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
-    }
-
-    .example-photo-box:hover {
-      transform: translateY(-5px) translateZ(18px) rotateY(4deg) scale(1.03);
-      box-shadow: 0 14px 28px rgba(2, 132, 199, 0.28);
-    }
-
-    .example-photo-box img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
-
-    .example-photo-label {
-      position: absolute; bottom: 6px; left: 6px;
-      font-size: 0.7rem; font-weight: 700;
-      background: rgba(3, 21, 37, 0.78); color: #fff;
-      padding: 2px 8px; border-radius: 99px;
-    }
+    .tree-card ul { list-style: none; display: flex; flex-direction: column; gap: 5px; margin-top: 6px; text-align: left; font-size: 0.86rem; }
+    .tree-card li { position: relative; padding-left: 16px; }
+    .tree-card li::before { content: "✦"; position: absolute; left: 0; color: var(--ocean-bright); font-weight: 800; font-size: 0.78rem; }
 
     .glass-card {
       background: var(--bg-card); backdrop-filter: blur(14px); border: 1px solid var(--glass-border);
-      border-radius: var(--radius-lg); padding: 28px; box-shadow: 0 12px 35px rgba(2, 132, 199, 0.12);
+      border-radius: var(--radius-lg); padding: 26px; box-shadow: 0 12px 35px rgba(2, 132, 199, 0.12);
       transform-style: preserve-3d;
       transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
     .glass-card:hover { transform: translateY(-6px) translateZ(18px); box-shadow: var(--shadow-bloom); }
 
-    .table-wrap { overflow-x: auto; border-radius: var(--radius-lg); background: rgba(255, 255, 255, 0.9); border: 1px solid var(--glass-border); box-shadow: 0 14px 36px rgba(2, 132, 199, 0.12); }
-    table { width: 100%; border-collapse: collapse; min-width: 680px; }
-    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid rgba(14, 165, 233, 0.14); vertical-align: middle; }
+    .table-wrap { overflow-x: auto; border-radius: var(--radius-lg); background: rgba(255, 255, 255, 0.92); border: 1px solid var(--glass-border); box-shadow: 0 14px 36px rgba(2, 132, 199, 0.12); }
+    table { width: 100%; border-collapse: collapse; min-width: 580px; }
+    th, td { padding: 14px 20px; text-align: left; border-bottom: 1px solid rgba(14, 165, 233, 0.14); }
     th { background: linear-gradient(90deg, #0284c7, #0ea5e9); color: #fff; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; }
     tr:hover td { background: rgba(224, 242, 254, 0.52); }
 
-    .table-mini-pair {
-      display: flex;
-      gap: 8px;
-    }
-
-    .table-mini-pair .example-photo-box {
-      width: 96px;
-      height: 60px;
-      aspect-ratio: auto;
-      margin-top: 0;
-      border-radius: 10px;
-    }
-
+    /* ===== PHẦN TÂM LÍ HỌC ĐƯỜNG ĐƯỢC VIẾT CHỈNH CHU, CÓ KHUNG ĐỂ TỰ CHÈN ẢNH ===== */
     .psych-banner {
-      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 55%, #0ea5e9 100%);
-      color: white; border-radius: var(--radius-lg); padding: 42px 32px; box-shadow: 0 24px 60px rgba(2, 132, 199, 0.35);
+      background: linear-gradient(135deg, rgba(12, 74, 110, 0.95) 0%, rgba(2, 132, 199, 0.94) 55%, rgba(14, 165, 233, 0.92) 100%);
+      color: white; border-radius: var(--radius-lg); padding: 38px 30px; box-shadow: 0 24px 60px rgba(2, 132, 199, 0.35);
       transform-style: preserve-3d;
     }
-    .psych-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 26px; transform-style: preserve-3d; }
+    .psych-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; margin-top: 24px; transform-style: preserve-3d; }
     .psych-card {
       background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 20px; padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 20px; padding: 20px;
       transform-style: preserve-3d;
       transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
     .psych-card:hover { transform: translateY(-7px) translateZ(20px) rotateX(3deg); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.25); }
-    .psych-card h4 { color: #fef08a; margin-bottom: 8px; }
+    .psych-card h4 { color: #fef08a; margin-bottom: 8px; font-size: 1.04rem; }
+    .psych-card .user-slot {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(254, 240, 138, 0.55);
+      color: #fef9c3;
+      margin-top: 12px;
+    }
 
     .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; transform-style: preserve-3d; }
     .media-item {
       position: relative; border-radius: 18px; overflow: hidden;
-      background: rgba(255,255,255,0.85); border: 1px solid var(--glass-border);
+      background: rgba(255,255,255,0.88); border: 1px solid var(--glass-border);
       aspect-ratio: 4 / 3; cursor: pointer;
       transform-style: preserve-3d;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
@@ -634,7 +1912,7 @@
 
     .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; transform-style: preserve-3d; }
     .video-card {
-      background: rgba(255,255,255,0.88); border: 1px solid var(--glass-border);
+      background: rgba(255,255,255,0.9); border: 1px solid var(--glass-border);
       border-radius: 20px; overflow: hidden; box-shadow: 0 10px 25px rgba(2,132,199,0.12);
       transform-style: preserve-3d;
       transition: transform 0.35s ease, box-shadow 0.35s ease;
@@ -654,21 +1932,21 @@
       background: rgba(255,255,255,0.2); color: #fff; border: none; width: 44px; height: 44px; border-radius: 50%; font-size: 1.5rem; cursor: pointer;
     }
 
-    .reveal { opacity: 0; transform: translate3d(0, 38px, -25px) rotateX(6deg); transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal { opacity: 0; transform: translate3d(0, 34px, -20px) rotateX(5deg); transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
     .reveal.visible { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg); }
 
     footer {
       text-align: center; padding: 42px 20px 54px; color: var(--ocean-deep); font-weight: 600;
-      border-top: 1px solid rgba(14,165,233,0.2); background: rgba(255,255,255,0.65);
+      border-top: 1px solid rgba(14,165,233,0.2); background: rgba(255,255,255,0.72);
     }
 
     @media (max-width: 960px) {
       .intro-body { grid-template-columns: 1fr; text-align: center; }
-      .chapter-tabs, .hero-actions, .chapter-mini-gallery { justify-content: center; }
+      .chapter-tabs, .hero-actions { justify-content: center; }
       .intro-five-row { grid-template-columns: repeat(5, minmax(60px, 1fr)); gap: 6px; }
-      .anim-tree::before { left: 20px; }
-      .tree-branch { width: 100%; left: 0 !important; text-align: left !important; padding-left: 52px; padding-right: 10px; }
-      .tree-node { left: 9px !important; right: auto !important; }
+      .anim-tree::before { left: 16px; }
+      .tree-branch { width: 100%; left: 0 !important; text-align: left !important; padding-left: 42px; padding-right: 8px; }
+      .tree-node { left: 8px !important; right: auto !important; }
     }
 
     @media (max-width: 820px) {
@@ -683,12 +1961,23 @@
 </head>
 <body>
 
-  <!-- Nền Bloom 3D bay bổng -->
-  <div class="bloom-canvas" id="bloomCanvas">
+  <!-- 1. NỀN SAU LÀ 1 <video> DUY NHẤT TOÀN TRANG -->
+  <div class="global-bg-video" aria-hidden="true">
+    <video autoplay muted loop playsinline>
+      <source src="tepvideo/vid1.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="global-bg-overlay" aria-hidden="true"></div>
+
+  <!-- 2. HIỆU ỨNG XUNG QUANH 3D (QUẢ CẦU BLOOM + VÒNG XOAY QUỸ ĐẠO + HẠT SÁNG) -->
+  <div class="surround-fx" id="surroundFx" aria-hidden="true">
     <div class="bloom-orb orb-1"></div>
     <div class="bloom-orb orb-2"></div>
     <div class="bloom-orb orb-3"></div>
     <div class="bloom-orb orb-4"></div>
+    <div class="aura-ring ring-1"></div>
+    <div class="aura-ring ring-2"></div>
+    <div class="aura-ring ring-3"></div>
   </div>
 
   <!-- Thanh điều hướng -->
@@ -704,7 +1993,7 @@
         <li><a href="#cay-noi-dung">Cây hành trình</a></li>
         <li><a href="#dinh-huong-web">Cấu trúc Web</a></li>
         <li><a href="#tam-li">Tâm lí học đường</a></li>
-        <li><a href="#thu-vien-anh">Ảnh (20+)</a></li>
+        <li><a href="#thu-vien-anh">Ảnh (20)</a></li>
         <li><a href="#thu-vien-video">Video (20)</a></li>
       </ul>
     </nav>
@@ -714,12 +2003,6 @@
   <section id="trang-chu" class="intro-cinematic">
     <div class="edge-ribbon" aria-label="Băng hình ảnh và video đầu mở đầu">
       <div class="edge-ribbon-track" id="topRibbonTrack"></div>
-    </div>
-
-    <div class="hero-bg-video-wrap">
-      <video autoplay muted loop playsinline>
-        <source src="tepvideo/vid1.mp4" type="video/mp4">
-      </video>
     </div>
 
     <div class="intro-body" id="introBody3D">
@@ -741,11 +2024,8 @@
           </p>
         </div>
 
-        <!-- Ảnh ví dụ minh họa ngay cho từng chương Intro (3 ảnh mỗi chương) -->
-        <div class="chapter-mini-gallery" id="chapterMiniGallery"></div>
-
         <div class="hero-actions">
-          <a href="#cay-noi-dung" class="btn btn-primary">Khám phá cây 3D ✦</a>
+          <a href="#cay-noi-dung" class="btn btn-primary">Khám phá cây hành trình ✦</a>
         </div>
       </div>
 
@@ -773,7 +2053,7 @@
         Thước phim 3D hòa lẫn ảnh &amp; video tuổi trẻ
       </h2>
       <p style="color: #bae6fd;">
-        Chạy trực tiếp trên trình duyệt HTML với hiệu ứng nghiêng 3D khi rê chuột. Tự động dùng ảnh từ <code>tepanh/anh1..20.png</code> hoặc hình ảnh minh họa tích hợp sẵn nếu chưa có file.
+        Chạy trực tiếp trên trình duyệt HTML. Rê chuột vào dải phim để tạm dừng và xem hiệu ứng nghiêng 3D.
       </p>
     </div>
 
@@ -785,14 +2065,14 @@
     </div>
   </section>
 
-  <!-- HỆ THỐNG CÂY 3D (MỖI MỤC ĐỀU CÓ ÍT NHẤT 2 ẢNH VÍ DỤ) -->
+  <!-- HỆ THỐNG CÂY NHỎ GỌN (COMPACT 3D TREE) -->
   <section id="cay-noi-dung" class="content-sec">
     <div class="container">
-      <div style="text-align: center; margin-bottom: 40px;" class="reveal">
-        <div class="section-tag">🌿 Hệ thống cây hành trình 3D</div>
+      <div style="text-align: center; margin-bottom: 28px;" class="reveal">
+        <div class="section-tag">🌿 Hồ sơ cây thu gọn 3D</div>
         <h2 class="section-title">Hồ sơ giới thiệu CLB Truyền thông</h2>
         <p class="section-subtitle" style="margin: 0 auto;">
-          Mỗi nhánh đều tích hợp ảnh ví dụ trực quan và hiệu ứng chiều sâu 3D khi di chuột hoặc cuộn trang.
+          Bố cục cây nhỏ gọn, tinh giản chiều cao để dễ theo dõi trọn vẹn hành trình của CLB.
         </p>
       </div>
 
@@ -802,9 +2082,8 @@
           <div class="tree-card tilt-3d">
             <div class="section-tag">01 • Giới thiệu chung</div>
             <p>
-              Câu lạc bộ Truyền thông là môi trường dành cho học sinh yêu thích sáng tạo nội dung, nhiếp ảnh, quay dựng video, thiết kế đồ họa, viết bài và công nghệ số. Không chỉ phụ trách hình ảnh hay đăng bài, CLB mong muốn trở thành cầu nối thông tin giữa nhà trường và học sinh; xây dựng không gian truyền thông văn minh, sáng tạo, gần gũi và có trách nhiệm.
+              Môi trường cho học sinh yêu thích nội dung, nhiếp ảnh, quay dựng video, đồ họa, viết bài và công nghệ số; là cầu nối thông tin tích cực giữa nhà trường và học sinh.
             </p>
-            <div class="card-example-photos" data-photos="1,2"></div>
           </div>
         </div>
 
@@ -812,44 +2091,36 @@
           <div class="tree-node"></div>
           <div class="tree-card tilt-3d">
             <div class="section-tag">02 • Tầm nhìn &amp; Sứ mệnh</div>
-            <p style="margin-bottom: 8px;"><strong>Tầm nhìn:</strong> Xây dựng đội ngũ học sinh năng động, có chuyên môn và bản sắc; phát triển hệ thống truyền thông số của nhà trường.</p>
+            <p style="margin-bottom: 6px;"><strong>Tầm nhìn:</strong> Đội ngũ năng động, có bản sắc và hệ thống truyền thông số hiện đại.</p>
             <ul>
-              <li>Ghi nhận và lan tỏa các hoạt động, thành tích, câu chuyện tích cực.</li>
-              <li>Rèn luyện kỹ năng viết, chụp ảnh, quay phim, thiết kế, biên tập và làm việc nhóm.</li>
-              <li>Cung cấp thông tin rõ ràng, chính xác, phù hợp môi trường giáo dục.</li>
-              <li>Xây dựng hình ảnh nhà trường hiện đại, thân thiện, giàu bản sắc.</li>
+              <li>Lan tỏa hoạt động, thành tích và câu chuyện tích cực.</li>
+              <li>Rèn luyện viết, chụp ảnh, quay phim, thiết kế, biên tập.</li>
+              <li>Cung cấp thông tin rõ ràng, chính xác, giàu bản sắc.</li>
             </ul>
-            <div class="card-example-photos" data-photos="3,4"></div>
           </div>
         </div>
 
         <div class="tree-branch left reveal">
           <div class="tree-node"></div>
           <div class="tree-card tilt-3d">
-            <div class="section-tag">03 • Các mảng hoạt động chính</div>
+            <div class="section-tag">03 • Các mảng hoạt động</div>
             <ul>
-              <li><strong>Nội dung &amp; biên tập:</strong> Viết tin, bài giới thiệu, phỏng vấn, bản tin sự kiện.</li>
-              <li><strong>Nhiếp ảnh:</strong> Chụp ảnh hoạt động, chân dung, sự kiện, phong trào trường.</li>
-              <li><strong>Video &amp; hậu kỳ:</strong> Quay dựng recap, phóng sự ngắn, clip giới thiệu.</li>
-              <li><strong>Thiết kế đồ họa:</strong> Thiết kế poster, banner, infographic, ảnh bìa.</li>
-              <li><strong>Kỹ thuật website:</strong> Quản trị giao diện, tối ưu mobile và kho tư liệu số.</li>
+              <li><strong>Nội dung &amp; biên tập:</strong> Tin bài, phỏng vấn, bản tin.</li>
+              <li><strong>Nhiếp ảnh &amp; Video:</strong> Ảnh sự kiện, recap, phóng sự ngắn.</li>
+              <li><strong>Đồ họa &amp; Website:</strong> Poster, banner, giao diện &amp; kho số.</li>
             </ul>
-            <div class="card-example-photos" data-photos="5,6,7,8"></div>
           </div>
         </div>
 
         <div class="tree-branch right reveal">
           <div class="tree-node"></div>
           <div class="tree-card tilt-3d">
-            <div class="section-tag">05 • Nguyên tắc nội dung &amp; hình ảnh</div>
+            <div class="section-tag">05 • Nguyên tắc nội dung</div>
             <ul>
-              <li><strong>Chính xác:</strong> kiểm tra tên, thời gian, địa điểm trước khi đăng.</li>
-              <li><strong>Tôn trọng:</strong> sử dụng hình ảnh, phát ngôn đúng mục đích; xin phép khi cần.</li>
-              <li><strong>Tích cực:</strong> ưu tiên nội dung xây dựng, truyền cảm hứng học đường.</li>
-              <li><strong>Nhất quán:</strong> phong cách hình ảnh, màu sắc, kiểu chữ thống nhất.</li>
-              <li><strong>Có trách nhiệm:</strong> không đăng thông tin chưa xác minh hoặc vi phạm bản quyền.</li>
+              <li><strong>Chính xác &amp; Tôn trọng:</strong> Kiểm chứng thông tin, xin phép khi cần.</li>
+              <li><strong>Tích cực &amp; Nhất quán:</strong> Truyền cảm hứng, đồng bộ hình ảnh.</li>
+              <li><strong>Có trách nhiệm:</strong> Tôn trọng bản quyền, không đăng tin sai lệch.</li>
             </ul>
-            <div class="card-example-photos" data-photos="9,10"></div>
           </div>
         </div>
 
@@ -858,12 +2129,8 @@
           <div class="tree-card tilt-3d">
             <div class="section-tag">06 • Cách thức vận hành</div>
             <p>
-              Quy trình triển khai chuẩn: <strong>tiếp nhận kế hoạch → phân công nhân sự → tác nghiệp → chọn lọc và biên tập → kiểm duyệt nội dung → đăng tải → lưu trữ tư liệu.</strong>
+              <strong>Tiếp nhận kế hoạch → Phân công → Tác nghiệp → Biên tập → Kiểm duyệt → Đăng tải → Lưu trữ.</strong> Phối hợp nhóm linh hoạt và chia sẻ kho tài liệu.
             </p>
-            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.94rem;">
-              Thành viên phối hợp theo nhóm chuyên môn, hỗ trợ chéo linh hoạt và cùng xây dựng kho tài liệu nội bộ.
-            </p>
-            <div class="card-example-photos" data-photos="11,12"></div>
           </div>
         </div>
 
@@ -872,87 +2139,96 @@
           <div class="tree-card tilt-3d">
             <div class="section-tag">07 • Định hướng giai đoạn đầu</div>
             <ul>
-              <li>Thống nhất tên gọi, logo, màu sắc và phong cách truyền thông.</li>
-              <li>Xây dựng website cơ bản thân thiện trên điện thoại.</li>
-              <li>Tạo lịch nội dung theo tháng, ưu tiên hoạt động nhà trường.</li>
-              <li>Thực hiện sản phẩm mẫu: bài giới thiệu, album ảnh, video recap.</li>
-              <li>Đánh giá tương tác và phản hồi để cải thiện định kỳ.</li>
+              <li>Thống nhất tên gọi, logo, màu sắc và phong cách.</li>
+              <li>Xây dựng website thân thiện mobile, lịch nội dung tháng.</li>
+              <li>Ra mắt sản phẩm mẫu và đánh giá cải thiện định kỳ.</li>
             </ul>
-            <div class="card-example-photos" data-photos="13,14"></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. CẤU TRÚC WEBSITE ĐỀ XUẤT (MỖI CHUYÊN MỤC CÓ 2 ẢNH VÍ DỤ) -->
+  <!-- 4. CẤU TRÚC WEBSITE ĐỀ XUẤT -->
   <section id="dinh-huong-web" class="content-sec">
     <div class="container reveal">
       <div class="section-tag">04 • Định hướng phát triển website</div>
       <h2 class="section-title">Cấu trúc website đề xuất</h2>
       <div class="table-wrap">
-        <table id="webStructureTable">
-          <thead>
-            <tr>
-              <th style="width: 24%;">Chuyên mục</th>
-              <th style="width: 48%;">Nội dung</th>
-              <th style="width: 28%;">Ảnh ví dụ (2 ảnh/mục)</th>
-            </tr>
-          </thead>
+        <table>
+          <thead><tr><th style="width: 28%;">Chuyên mục</th><th>Nội dung</th></tr></thead>
           <tbody>
-            <tr data-pair="1,2"><td><strong>Trang chủ</strong></td><td>Giới thiệu ngắn, tin nổi bật, sự kiện sắp diễn ra và các nội dung mới nhất.</td><td class="pair-cell"></td></tr>
-            <tr data-pair="3,4"><td><strong>Giới thiệu CLB</strong></td><td>Mục tiêu, thành viên, các ban chuyên môn, hành trình và dấu ấn của CLB.</td><td class="pair-cell"></td></tr>
-            <tr data-pair="5,6"><td><strong>Tin tức &amp; sự kiện</strong></td><td>Tin hoạt động trường, phong trào học sinh, cuộc thi, chương trình và thông báo.</td><td class="pair-cell"></td></tr>
-            <tr data-pair="7,8"><td><strong>Thư viện ảnh</strong></td><td>Album theo sự kiện, năm học hoặc chủ đề; ảnh có chú thích và thời gian.</td><td class="pair-cell"></td></tr>
-            <tr data-pair="9,10"><td><strong>Video</strong></td><td>Video recap, phóng sự, phỏng vấn, sản phẩm sáng tạo của CLB.</td><td class="pair-cell"></td></tr>
-            <tr data-pair="11,12"><td><strong>Góc học sinh</strong></td><td>Bài viết, câu chuyện, tác phẩm và góc nhìn tích cực từ học sinh.</td><td class="pair-cell"></td></tr>
-            <tr data-pair="13,14"><td><strong>Tâm lí học đường</strong></td><td>Chia sẻ cảm xúc, gỡ rối áp lực học tập và lan tỏa năng lượng tích cực.</td><td class="pair-cell"></td></tr>
-            <tr data-pair="15,16"><td><strong>Liên hệ &amp; cộng tác</strong></td><td>Thông tin liên hệ, biểu mẫu gửi tin/bài và đăng ký tham gia CLB.</td><td class="pair-cell"></td></tr>
+            <tr><td><strong>Trang chủ</strong></td><td>Giới thiệu ngắn, tin nổi bật, sự kiện sắp diễn ra và các nội dung mới nhất.</td></tr>
+            <tr><td><strong>Giới thiệu CLB</strong></td><td>Mục tiêu, thành viên, các ban chuyên môn, hành trình và dấu ấn của CLB.</td></tr>
+            <tr><td><strong>Tin tức &amp; sự kiện</strong></td><td>Tin hoạt động trường, phong trào học sinh, cuộc thi, chương trình và thông báo.</td></tr>
+            <tr><td><strong>Thư viện ảnh</strong></td><td>Album theo sự kiện, năm học hoặc chủ đề; ảnh có chú thích và thời gian.</td></tr>
+            <tr><td><strong>Video</strong></td><td>Video recap, phóng sự, phỏng vấn, sản phẩm sáng tạo của CLB.</td></tr>
+            <tr><td><strong>Góc học sinh</strong></td><td>Bài viết, câu chuyện, tác phẩm và góc nhìn tích cực từ học sinh.</td></tr>
+            <tr><td><strong>Tâm lí học đường</strong></td><td>Chia sẻ cảm xúc, gỡ rối áp lực học tập và lan tỏa năng lượng tích cực.</td></tr>
+            <tr><td><strong>Liên hệ &amp; cộng tác</strong></td><td>Thông tin liên hệ, biểu mẫu gửi tin/bài và đăng ký tham gia CLB.</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <!-- MỤC TÂM LÍ HỌC ĐƯỜNG (MỖI THẺ CÓ 2 ẢNH VÍ DỤ) -->
+  <!-- PHẦN TÂM LÍ HỌC ĐƯỜNG DO AI VIẾT — CHừa Ô ĐỂ BẠN TỰ CHÈN ẢNH -->
   <section id="tam-li" class="content-sec">
     <div class="container reveal">
       <div class="psych-banner">
-        <div class="section-tag" style="background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.35);">
-          💙 Chuyên mục mới • Tâm lí học đường
+        <div class="section-tag" style="background: rgba(255,255,255,0.22); color: #fff; border-color: rgba(255,255,255,0.38);">
+          💙 Chuyên mục • Tâm lí học đường
         </div>
-        <h2 style="font-size: clamp(1.8rem, 3.2vw, 2.4rem); font-weight: 800; margin-bottom: 12px;">
-          Trạm Lắng Nghe — Ở đây có tụi mình nghe bạn kể
+        <h2 style="font-size: clamp(1.8rem, 3.2vw, 2.4rem); font-weight: 800; margin-bottom: 10px;">
+          Trạm Lắng Nghe — Nơi mọi cảm xúc học đường đều được trân trọng
         </h2>
-        <p style="max-width: 720px; opacity: 0.94;">
-          Góc nhỏ an toàn để sẻ chia áp lực thi cử, chuyện bạn bè, định hướng tương lai hay đơn giản là tìm lại sự bình yên sau một ngày dài.
+        <p style="max-width: 760px; opacity: 0.95; font-size: 0.98rem;">
+          Tuổi học trò đẹp nhưng cũng nhiều ngã rẽ: áp lực điểm số, kỳ vọng gia đình, những hiểu lầm bạn bè hay sự băn khoăn trước ngưỡng cửa tương lai. Chuyên mục <strong>Tâm lí học đường</strong> của CLB Truyền thông được tạo ra như một góc nhỏ ấm áp, tôn trọng và lắng nghe không phán xét — để mỗi học sinh đều cảm thấy mình không đơn độc trên hành trình trưởng thành.
         </p>
+
         <div class="psych-grid">
           <div class="psych-card tilt-3d">
-            <h4>🌤 Hộp thư ẩn danh</h4>
-            <p style="font-size: 0.94rem;">Gửi gắm tâm sự bảo mật và nhận những lời hồi đáp nhẹ nhàng, tích cực.</p>
-            <div class="card-example-photos" data-photos="15,16"></div>
+            <h4>🌤 Hộp thư sẻ chia ẩn danh</h4>
+            <p style="font-size: 0.92rem; opacity: 0.95;">
+              Mỗi tâm sự gửi về đều được bảo mật danh tính. Ban biên tập cùng các bạn cộng tác viên sẽ chọn lọc và phản hồi bằng những lời động viên chân thành, nhẹ nhàng, giúp người viết giải tỏa áp lực và nhìn nhận vấn đề rõ ràng hơn.
+            </p>
+            <div class="user-photo-slots">
+              <div class="user-slot">＋ Chèn ảnh ví dụ 1 (Tâm lí)</div>
+              <div class="user-slot">＋ Chèn ảnh ví dụ 2 (Tâm lí)</div>
+            </div>
           </div>
+
           <div class="psych-card tilt-3d">
-            <h4>🎧 Podcast &amp; Chữa lành</h4>
-            <p style="font-size: 0.94rem;">Những tập chia sẻ ngắn về cân bằng cảm xúc và yêu thương bản thân hơn.</p>
-            <div class="card-example-photos" data-photos="17,18"></div>
+            <h4>🎧 Chuyên mục bài viết &amp; Audio chữa lành</h4>
+            <p style="font-size: 0.92rem; opacity: 0.95;">
+              Tổng hợp các bài viết ngắn, infographic và bản audio/podcast xoay quanh cách giữ nhịp thở trước giờ kiểm tra, vượt qua trì hoãn, xây dựng lòng tự tin và học cách tha thứ cho những ngày chưa đạt kỳ vọng.
+            </p>
+            <div class="user-photo-slots">
+              <div class="user-slot">＋ Chèn ảnh ví dụ 3 (Chữa lành)</div>
+              <div class="user-slot">＋ Chèn ảnh ví dụ 4 (Chữa lành)</div>
+            </div>
           </div>
+
           <div class="psych-card tilt-3d">
-            <h4>🤝 Kết nối &amp; Đồng hành</h4>
-            <p style="font-size: 0.94rem;">Mẹo quản lý thời gian, kỹ năng giao tiếp và thông tin hỗ trợ tâm lí học đường.</p>
-            <div class="card-example-photos" data-photos="19,20"></div>
+            <h4>🤝 Đồng hành &amp; Kết nối hỗ trợ</h4>
+            <p style="font-size: 0.92rem; opacity: 0.95;">
+              Cung cấp cẩm nang cân bằng thời gian học — nghỉ ngơi, kỹ năng giao tiếp lành mạnh trong tập thể lớp và đầu mối thông tin hỗ trợ tâm lí nhà trường khi học sinh cần sự tư vấn sâu sát hơn.
+            </p>
+            <div class="user-photo-slots">
+              <div class="user-slot">＋ Chèn ảnh ví dụ 5 (Đồng hành)</div>
+              <div class="user-slot">＋ Chèn ảnh ví dụ 6 (Đồng hành)</div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- THƯ VIỆN ẢNH ĐẦY ĐỦ + ẢNH BỔ SUNG -->
+  <!-- THƯ VIỆN ẢNH ĐẦY ĐỦ -->
   <section id="thu-vien-anh" class="content-sec">
     <div class="container reveal">
-      <div class="section-tag">📸 Kho ảnh 3D (tepanh/ + Hình ảnh bổ sung)</div>
-      <h2 class="section-title">Khoảnh khắc học đường (Ảnh 1 – 24)</h2>
+      <div class="section-tag">📸 Kho ảnh (tepanh/)</div>
+      <h2 class="section-title">Khoảnh khắc học đường (Ảnh 1 – 20)</h2>
       <div class="media-grid" id="photoGallery"></div>
     </div>
   </section>
@@ -966,16 +2242,15 @@
     </div>
   </section>
 
-  <!-- 8. LỜI MỜI THAM GIA (CÓ 2 ẢNH VÍ DỤ) -->
+  <!-- 8. LỜI MỜI THAM GIA -->
   <section id="tham-gia" class="content-sec">
     <div class="container reveal">
-      <div class="glass-card tilt-3d" style="text-align: center; padding: 48px 28px; background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(224,242,254,0.88));">
+      <div class="glass-card tilt-3d" style="text-align: center; padding: 44px 28px; background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(224,242,254,0.88));">
         <div class="section-tag">08 • Lời mời tham gia</div>
         <h2 class="section-title">Sẵn sàng viết nên câu chuyện tuổi trẻ cùng tụi mình chưa?</h2>
-        <p style="max-width: 760px; margin: 0 auto 24px; color: var(--text-muted); font-size: 1.04rem;">
+        <p style="max-width: 760px; margin: 0 auto 24px; color: var(--text-muted); font-size: 1.02rem;">
           Nếu bạn yêu thích kể chuyện bằng hình ảnh, muốn thử sức với máy ảnh, video, thiết kế, viết lách hoặc công nghệ website, CLB Truyền thông luôn chào đón tinh thần học hỏi và sự chủ động của bạn. Bạn không cần phải giỏi ngay từ đầu. Điều quan trọng là thái độ trách nhiệm, sự sáng tạo và mong muốn cùng tập thể tạo nên những sản phẩm có ý nghĩa.
         </p>
-        <div class="card-example-photos" style="max-width: 560px; margin: 0 auto 28px;" data-photos="21,22"></div>
         <a href="#trang-chu" class="btn btn-primary" onclick="alert('Bạn thay link này bằng Google Form đăng ký thành viên CLB nhé!')">
           Đăng ký cộng tác cùng CLB 🚀
         </a>
@@ -999,118 +2274,45 @@
   </div>
 
   <script>
-    // Bộ ảnh minh họa SVG tích hợp sẵn (data URI) làm fallback khi chạy độc lập trên trình duyệt
-    const sampleTopics = [
-      { title: "Sân trường Ninh Hải", sub: "Nắng gió & kỷ niệm", c1: "#0284c7", c2: "#38bdf8" },
-      { title: "Nhiếp ảnh sự kiện", sub: "Bắt trọn khoảnh khắc", c1: "#0369a1", c2: "#facc15" },
-      { title: "Quay dựng Recap", sub: "Nhịp điệu thanh xuân", c1: "#0c4a6e", c2: "#0ea5e9" },
-      { title: "Thiết kế Poster", sub: "Màu sắc & typography", c1: "#0284c7", c2: "#7dd3fc" },
-      { title: "Biên tập nội dung", sub: "Chính xác & cảm xúc", c1: "#0369a1", c2: "#38bdf8" },
-      { title: "Website CLB", sub: "Tối ưu di động & 3D", c1: "#0c4a6e", c2: "#facc15" },
-      { title: "Văn nghệ học đường", sub: "Ánh đèn sân khấu", c1: "#0284c7", c2: "#e11d48" },
-      { title: "Hậu trường tác nghiệp", sub: "Đồng đội gắn kết", c1: "#0369a1", c2: "#38bdf8" },
-      { title: "Góc học sinh", sub: "Câu chuyện truyền cảm hứng", c1: "#0284c7", c2: "#facc15" },
-      { title: "Trạm lắng nghe", sub: "Chữa lành & sẻ chia", c1: "#0369a1", c2: "#7dd3fc" },
-      { title: "Kho lưu trữ số", sub: "Lưu giữ dấu ấn năm học", c1: "#0c4a6e", c2: "#38bdf8" },
-      { title: "Tuyển thành viên mới", sub: "Chào đón bạn trẻ", c1: "#0284c7", c2: "#facc15" }
-    ];
-
-    function makeSvgDataUri(idx, customTitle) {
-      const item = sampleTopics[(idx - 1) % sampleTopics.length];
-      const title = customTitle || item.title;
-      const sub = item.sub;
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
-        <defs>
-          <linearGradient id="g${idx}" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${item.c1}"/>
-            <stop offset="100%" stop-color="${item.c2}"/>
-          </linearGradient>
-        </defs>
-        <rect width="600" height="400" fill="url(#g${idx})"/>
-        <circle cx="490" cy="85" r="70" fill="rgba(255,255,255,0.16)"/>
-        <circle cx="110" cy="330" r="95" fill="rgba(250,204,21,0.18)"/>
-        <rect x="38" y="42" width="524" height="316" rx="24" fill="rgba(3,21,37,0.28)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
-        <text x="64" y="105" fill="#fef08a" font-family="Arial,sans-serif" font-size="22" font-weight="bold">CLB TRUYỀN THÔNG • #${idx}</text>
-        <text x="64" y="185" fill="#ffffff" font-family="Arial,sans-serif" font-size="40" font-weight="bold">${title}</text>
-        <text x="64" y="235" fill="#e0f2fe" font-family="Arial,sans-serif" font-size="24">${sub}</text>
-        <text x="64" y="315" fill="rgba(255,255,255,0.82)" font-family="Arial,sans-serif" font-size="18">THPT Ninh Hải • 3D Visual</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
-
-    function attachSmartImage(imgEl, localSrc, fallbackIdx, labelText) {
-      imgEl.src = localSrc;
-      imgEl.onerror = function () {
-        this.onerror = null;
-        this.src = makeSvgDataUri(fallbackIdx, labelText);
-      };
-    }
-
-    const headerLogo = document.getElementById("headerLogo");
-    attachSmartImage(headerLogo, "tepintro/logo.png", 1, "LOGO NH");
-
-    // 1. Hạt sparkle 3D trên nền Bloom
-    const bloomCanvas = document.getElementById('bloomCanvas');
-    for (let i = 0; i < 26; i++) {
+    // 1. Hiệu ứng xung quanh 3D (hạt sparkle + phản ứng theo chuột)
+    const surroundFx = document.getElementById('surroundFx');
+    for (let i = 0; i < 28; i++) {
       const s = document.createElement('div');
       s.className = 'sparkle';
       s.style.left = Math.random() * 100 + '%';
       s.style.top = Math.random() * 100 + '%';
       s.style.animationDelay = (Math.random() * 4) + 's';
       s.style.animationDuration = (3 + Math.random() * 4) + 's';
-      bloomCanvas.appendChild(s);
+      surroundFx.appendChild(s);
     }
 
-    // 2. Dữ liệu 5 chương Intro + 3 ảnh ví dụ mỗi chương
+    // 2. Dữ liệu 5 chương của phần Intro
     const chapters = [
       {
         label: '01 • Xuất thân — Ninh Hải, Khánh Hòa',
-        text: 'Khởi nguồn từ mái trường THPT Ninh Hải đầy nắng gió biển xanh, nơi những câu chuyện học đường bình dị và giàu cảm xúc được kể lại bằng góc nhìn trẻ trung.',
-        photos: [1, 2, 3]
+        text: 'Khởi nguồn từ mái trường THPT Ninh Hải đầy nắng gió biển xanh, nơi những câu chuyện học đường bình dị và giàu cảm xúc được kể lại bằng góc nhìn trẻ trung.'
       },
       {
         label: '02 • Học vấn & Rèn luyện — Thực chiến sáng tạo',
-        text: 'Học sinh vừa học tập tốt trên lớp vừa rèn luyện thực tế qua 5 mảng: nội dung & biên tập, nhiếp ảnh, video & hậu kỳ, thiết kế đồ họa và kỹ thuật website.',
-        photos: [4, 5, 6]
+        text: 'Học sinh vừa học tập tốt trên lớp vừa rèn luyện thực tế qua 5 mảng: nội dung & biên tập, nhiếp ảnh, video & hậu kỳ, thiết kế đồ họa và kỹ thuật website.'
       },
       {
         label: '03 • Hành trang CLB — Băng phim & kho tư liệu',
-        text: 'Mỗi sự kiện, khoảnh khắc và thước phim đều được chọn lọc, kiểm duyệt cẩn thận và lưu trữ hệ thống trên nền tảng số của CLB.',
-        photos: [7, 8, 9]
+        text: 'Mỗi sự kiện, khoảnh khắc và thước phim đều được chọn lọc, kiểm duyệt cẩn thận và lưu trữ hệ thống trên nền tảng số của CLB.'
       },
       {
         label: '04 • Dự định tương lai — Thư viện số & Tâm lí học đường',
-        text: 'Phát triển website thành thư viện số của trường đồng thời mở rộng góc Tâm lí học đường để lắng nghe và lan tỏa năng lượng tích cực.',
-        photos: [10, 11, 12]
+        text: 'Phát triển website thành thư viện số của trường đồng thời mở rộng góc Tâm lí học đường để lắng nghe và lan tỏa năng lượng tích cực.'
       },
       {
         label: '05 • Kết nối — Chào đón bạn đồng hành',
-        text: 'Không cần phải giỏi ngay từ đầu — chỉ cần sự chủ động, trách nhiệm và niềm yêu thích kể chuyện bằng hình ảnh cùng tập thể CLB.',
-        photos: [13, 14, 15]
+        text: 'Không cần phải giỏi ngay từ đầu — chỉ cần sự chủ động, trách nhiệm và niềm yêu thích kể chuyện bằng hình ảnh cùng tập thể CLB.'
       }
     ];
 
     const chapterTabs = document.querySelectorAll('.chapter-tab');
     const chapterLabel = document.getElementById('chapterLabel');
     const chapterText = document.getElementById('chapterText');
-    const chapterMiniGallery = document.getElementById('chapterMiniGallery');
-
-    function renderChapterPhotos(photoIds) {
-      chapterMiniGallery.innerHTML = '';
-      photoIds.forEach((pid, idx) => {
-        const box = document.createElement('div');
-        box.className = 'chapter-mini-thumb';
-        const img = document.createElement('img');
-        attachSmartImage(img, `tepanh/anh${pid}.png`, pid, `Ví dụ ${idx + 1}`);
-        const tag = document.createElement('span');
-        tag.textContent = `Ảnh mẫu #${pid}`;
-        box.appendChild(img);
-        box.appendChild(tag);
-        chapterMiniGallery.appendChild(box);
-      });
-    }
-
-    renderChapterPhotos(chapters[0].photos);
 
     chapterTabs.forEach(tab => {
       tab.addEventListener('click', () => {
@@ -1119,11 +2321,10 @@
         const idx = Number(tab.dataset.idx);
         chapterLabel.textContent = chapters[idx].label;
         chapterText.textContent = chapters[idx].text;
-        renderChapterPhotos(chapters[idx].photos);
       });
     });
 
-    // 3. 5 tấm ảnh INTRO 3D cạnh nhau + tự đổi dáng mỗi 4 giây
+    // 3. 5 tấm ảnh INTRO cạnh nhau (tepintro/intro1..5.png) + tự đổi dáng/nổi bật mỗi 4 giây
     const introFiveRow = document.getElementById('introFiveRow');
     const poseTimerFill = document.getElementById('poseTimerFill');
     const introCount = 5;
@@ -1133,13 +2334,11 @@
       const card = document.createElement('div');
       card.className = 'intro-pose-card' + (i === 1 ? ' active' : '');
       card.dataset.index = i - 1;
-      const img = document.createElement('img');
-      attachSmartImage(img, `tepintro/intro${i}.png`, i, `Intro ${i}`);
-      const badge = document.createElement('span');
-      badge.className = 'pose-badge';
-      badge.textContent = `Dáng 0${i}`;
-      card.appendChild(img);
-      card.appendChild(badge);
+      card.innerHTML = `
+        <img src="tepintro/intro${i}.png" alt="Intro ${i}"
+             onerror="this.src='https://via.placeholder.com/220x310/0284c7/facc15?text=intro${i}.png'">
+        <span class="pose-badge">Dáng 0${i}</span>
+      `;
       card.addEventListener('click', () => setActivePose(i - 1));
       introFiveRow.appendChild(card);
     }
@@ -1163,14 +2362,14 @@
       setActivePose((currentPose + 1) % introCount);
     }, 4000);
 
-    // 4. Hiệu ứng 3D theo chuột + Parallax kéo xuống + Tilt 3D cho từng thẻ
+    // 4. Hiệu ứng 3D theo chuột + Parallax kéo xuống + Tilt 3D cho thẻ
     const introRightStage = document.getElementById('introRightStage');
 
     window.addEventListener('mousemove', (e) => {
       if (window.innerWidth < 960) return;
       const nx = (e.clientX / window.innerWidth - 0.5) * 2;
       const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-      introRightStage.style.transform = `rotateY(${nx * 11}deg) rotateX(${-ny * 8}deg) translateZ(20px)`;
+      introRightStage.style.transform = `rotateY(${nx * 10}deg) rotateX(${-ny * 7}deg) translateZ(18px)`;
     });
 
     window.addEventListener('scroll', () => {
@@ -1181,7 +2380,7 @@
           const dir = i - 2;
           const shiftX = dir * y * 0.04;
           const shiftY = y * (0.045 + Math.abs(dir) * 0.025);
-          const rotateY = dir * 6 + y * 0.018;
+          const rotateY = dir * 5 + y * 0.015;
           card.style.transform = `translate3d(${shiftX}px, ${shiftY}px, ${Math.abs(dir) * -10}px) rotateY(${rotateY}deg)`;
         });
       }
@@ -1193,86 +2392,36 @@
         const rect = card.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width - 0.5;
         const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(1000px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateZ(18px)`;
+        card.style.transform = `perspective(1000px) rotateY(${x * 9}deg) rotateX(${-y * 9}deg) translateZ(16px)`;
       });
       card.addEventListener('mouseleave', () => {
         card.style.transform = '';
       });
     });
 
-    // 5. Gắn ảnh ví dụ (>= 2 ảnh/mục) vào các nhánh cây, bảng cấu trúc web và các thẻ khác
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxClose = document.getElementById('lightboxClose');
-
-    function openLightbox(src) {
-      lightboxImg.src = src;
-      lightbox.classList.add('active');
-    }
-
-    function createExampleBox(photoId, tagText) {
-      const box = document.createElement('div');
-      box.className = 'example-photo-box';
-      const img = document.createElement('img');
-      attachSmartImage(img, `tepanh/anh${photoId}.png`, photoId, tagText || `Ví dụ #${photoId}`);
-      const lbl = document.createElement('span');
-      lbl.className = 'example-photo-label';
-      lbl.textContent = tagText || `Mẫu #${photoId}`;
-      box.appendChild(img);
-      box.appendChild(lbl);
-      box.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        openLightbox(img.src);
-      });
-      return box;
-    }
-
-    document.querySelectorAll('.card-example-photos').forEach(container => {
-      const ids = (container.dataset.photos || '1,2').split(',').map(Number);
-      ids.forEach((pid, idx) => {
-        container.appendChild(createExampleBox(pid, `Ví dụ ${idx + 1} (#${pid})`));
-      });
-    });
-
-    document.querySelectorAll('#webStructureTable tbody tr').forEach(tr => {
-      const ids = (tr.dataset.pair || '1,2').split(',').map(Number);
-      const cell = tr.querySelector('.pair-cell');
-      const wrap = document.createElement('div');
-      wrap.className = 'table-mini-pair';
-      ids.forEach((pid, idx) => {
-        wrap.appendChild(createExampleBox(pid, `VD ${idx + 1}`));
-      });
-      cell.appendChild(wrap);
-    });
-
-    // 6. Danh sách trộn lẫn ảnh 1-24 & video 1-20
+    // 5. Danh sách trộn lẫn ảnh 1-20 & video 1-20
     const mixedMedia = [];
     for (let i = 1; i <= 20; i++) {
-      mixedMedia.push({ type: 'img', src: `tepanh/anh${i}.png`, fallbackIdx: i, label: `IMG ${i}` });
-      mixedMedia.push({ type: 'vid', src: `tepvideo/vid${i}.mp4`, fallbackIdx: i + 2, label: `VID ${i}` });
+      mixedMedia.push({ type: 'img', src: `tepanh/anh${i}.png`, label: `IMG ${i}` });
+      mixedMedia.push({ type: 'vid', src: `tepvideo/vid${i}.mp4`, label: `VID ${i}` });
     }
 
     function buildRibbonChip(item) {
       const div = document.createElement('div');
       div.className = 'ribbon-chip';
       if (item.type === 'img') {
-        const img = document.createElement('img');
-        img.loading = 'lazy';
-        attachSmartImage(img, item.src, item.fallbackIdx, item.label);
-        const tag = document.createElement('span');
-        tag.className = 'mini-tag';
-        tag.textContent = item.label;
-        div.appendChild(img);
-        div.appendChild(tag);
+        div.innerHTML = `
+          <img src="${item.src}" alt="${item.label}" loading="lazy"
+               onerror="this.src='https://via.placeholder.com/164x98/0c4a6e/38bdf8?text=${item.label}'">
+          <span class="mini-tag">${item.label}</span>
+        `;
       } else {
-        const posterImg = document.createElement('img');
-        posterImg.loading = 'lazy';
-        attachSmartImage(posterImg, `tepanh/anh${item.fallbackIdx}.png`, item.fallbackIdx, item.label);
-        const tag = document.createElement('span');
-        tag.className = 'mini-tag vid';
-        tag.textContent = item.label;
-        div.appendChild(posterImg);
-        div.appendChild(tag);
+        div.innerHTML = `
+          <video muted loop autoplay playsinline preload="none">
+            <source src="${item.src}" type="video/mp4">
+          </video>
+          <span class="mini-tag vid">${item.label}</span>
+        `;
       }
       return div;
     }
@@ -1287,15 +2436,20 @@
     function buildReelItem(item) {
       const div = document.createElement('div');
       div.className = 'reel-item';
-      const img = document.createElement('img');
-      img.loading = 'lazy';
-      attachSmartImage(img, `tepanh/anh${item.fallbackIdx}.png`, item.fallbackIdx, item.label);
-      const tag = document.createElement('span');
-      tag.className = 'reel-tag' + (item.type === 'vid' ? ' vid' : '');
-      tag.textContent = item.label;
-      div.appendChild(img);
-      div.appendChild(tag);
-      div.addEventListener('click', () => openLightbox(img.src));
+      if (item.type === 'img') {
+        div.innerHTML = `
+          <img src="${item.src}" alt="${item.label}" loading="lazy"
+               onerror="this.src='https://via.placeholder.com/236x148/0c4a6e/38bdf8?text=${encodeURIComponent(item.src)}'">
+          <span class="reel-tag">${item.label}</span>
+        `;
+      } else {
+        div.innerHTML = `
+          <video muted loop autoplay playsinline preload="metadata">
+            <source src="${item.src}" type="video/mp4">
+          </video>
+          <span class="reel-tag vid">${item.label}</span>
+        `;
+      }
       return div;
     }
 
@@ -1306,21 +2460,24 @@
     [...half1, ...half1].forEach(item => row1.appendChild(buildReelItem(item)));
     [...half2, ...half2].forEach(item => row2.appendChild(buildReelItem(item)));
 
-    // 7. Kho ảnh (1 - 24 gồm ảnh gốc + ảnh bổ sung) & kho video (1 - 20)
+    // 6. Kho ảnh & video đầy đủ
     const photoGallery = document.getElementById('photoGallery');
-    for (let i = 1; i <= 24; i++) {
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    for (let i = 1; i <= 20; i++) {
       const item = document.createElement('div');
       item.className = 'media-item';
-      const img = document.createElement('img');
-      img.loading = 'lazy';
-      const isExtra = i > 20;
-      attachSmartImage(img, `tepanh/anh${i}.png`, i, isExtra ? `Ảnh thêm #${i}` : `Khoảnh khắc #${i}`);
-      const cap = document.createElement('div');
-      cap.className = 'media-caption';
-      cap.textContent = isExtra ? `Hình ảnh bổ sung #${i}` : `Khoảnh khắc #${i}`;
-      item.appendChild(img);
-      item.appendChild(cap);
-      item.addEventListener('click', () => openLightbox(img.src));
+      item.innerHTML = `
+        <img src="tepanh/anh${i}.png" alt="Ảnh ${i}" loading="lazy"
+             onerror="this.src='https://via.placeholder.com/400x300/e0f2fe/0284c7?text=tepanh/anh${i}.png'">
+        <div class="media-caption">Khoảnh khắc #${i}</div>
+      `;
+      item.addEventListener('click', () => {
+        lightboxImg.src = item.querySelector('img').src;
+        lightbox.classList.add('active');
+      });
       photoGallery.appendChild(item);
     }
 
@@ -1332,7 +2489,7 @@
       const card = document.createElement('div');
       card.className = 'video-card tilt-3d';
       card.innerHTML = `
-        <video controls preload="metadata" poster="${makeSvgDataUri(i, 'Recap Video #' + i)}">
+        <video controls preload="metadata">
           <source src="tepvideo/vid${i}.mp4" type="video/mp4">
         </video>
         <div class="video-info">
@@ -1343,7 +2500,7 @@
       videoGallery.appendChild(card);
     }
 
-    // 8. Menu mobile & hiện dần khi cuộn
+    // 7. Menu mobile & hiện dần khi cuộn
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
     menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
